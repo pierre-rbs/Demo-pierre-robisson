@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  Labo de la vue 3D éclatée — servi par scripts/pizza-3d-lab-server.mjs :
+    node scripts/pizza-3d-lab-server.mjs   →   http://127.0.0.1:4317
+  La logique vit dans scripts/pizza-3d-lab.tsx (reconstruit à chaque chargement).
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Labo vue 3D — Forneria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/tokens.css" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body, #root { height: 100%; margin: 0; }
+      body { background: var(--cream-100); color: var(--ink-900); font-family: var(--font-text); font-size: 14px; }
+      button, input, textarea { font: inherit; color: inherit; }
+      .lab { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 100%; }
+      .side[hidden] { display: none; }
+      .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--border-hair); background: var(--cream-50); }
+      .side header { padding: 16px 16px 10px; }
+      .eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; color: var(--tomato-600); font-weight: 600; }
+      h1 { margin: 2px 0 6px; font-family: var(--font-display); text-transform: uppercase; font-size: 22px; line-height: 1; }
+      .muted { color: var(--text-muted); font-size: 12.5px; line-height: 1.45; }
+      .search { margin: 0 16px 10px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: #fff; }
+      .list { overflow: auto; padding: 0 8px 16px; flex: 1; min-height: 0; }
+      .group { margin: 12px 8px 4px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; color: var(--text-muted); }
+      .item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 7px 10px; border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; }
+      .item:hover { background: var(--cream-200); }
+      .item[aria-current="true"] { background: var(--ink-900); color: var(--cream-50); }
+      .item .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .warn { flex: none; font-size: 11px; font-weight: 600; color: var(--amber-500); }
+      .item[aria-current="true"] .warn { color: var(--amber-400); }
+      .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+      .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border-hair); }
+      .tab { padding: 7px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: #fff; cursor: pointer; font-weight: 600; font-size: 13px; }
+      .tab[aria-pressed="true"] { background: var(--ink-900); border-color: var(--ink-900); color: var(--cream-50); }
+      .spacer { flex: 1; }
+      .editor { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-hair); align-items: start; }
+      .editor input, .editor textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: #fff; }
+      .editor textarea { resize: vertical; min-height: 40px; }
+      .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--cream-200); font-size: 12px; }
+      .chip i { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(20, 18, 16, 0.15); }
+      .chip.generic { background: #fff; box-shadow: inset 0 0 0 1.5px var(--amber-400); }
+      /* La visionneuse est plein écran sur la vitrine : ici, `transform` la
+         contient dans la zone d'affichage, et sa hauteur minimale (100vh) cède. */
+      .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; transform: translateZ(0); background: var(--ink-900); }
+      .stage [role="dialog"] > div { min-height: 0 !important; }
+      .hero-wrap { height: 100%; overflow: auto; padding: 32px; background: var(--cream-100); }
+      .grid-wrap { height: 100%; display: flex; flex-direction: column; }
+      .grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 250px; gap: 1px; background: #3a352f; }
+      .thumb { position: relative; background: #2c2824; border: 0; padding: 0; cursor: pointer; overflow: hidden; }
+      .thumb .cap { position: absolute; left: 10px; right: 10px; top: 8px; color: var(--cream-50); text-align: left; font-size: 12.5px; z-index: 1; pointer-events: none; }
+      .thumb .cap b { display: block; font-family: var(--font-display); text-transform: uppercase; font-size: 15px; letter-spacing: 0.02em; }
+      .thumb:hover { outline: 2px solid var(--tomato-500); outline-offset: -2px; }
+      .pager { flex: none; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 10px; background: #211e1a; color: var(--cream-100); }
+      kbd { font: 11px ui-monospace, monospace; padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4px; background: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="/lab.js"></script>
+  </body>
+</html>

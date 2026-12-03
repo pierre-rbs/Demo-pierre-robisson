@@ -1,0 +1,19 @@
+{
+  "name": "forneria-growth",
+  "version": "0.15.3",
+  "description": "Le travail de contenu de Forneria : posts Instagram/Facebook à la doctrine du compte et articles de blog SEO, par le serveur MCP de la plateforme.",
+  "author": {
+    "name": "Pierre Robisson",
+    "email": "pierre@forneria.fr",
+    "url": "https://forneria.fr"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "forneria",
+    "instagram",
+    "facebook",
+    "blog",
+    "seo",
+    "mcp"
+  ]
+}

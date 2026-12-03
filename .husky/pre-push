@@ -1,0 +1,11 @@
+# Exécuter les tests avant le push
+echo "🧪 Exécution des tests avant le push..."
+npm run test:run
+
+# Si les tests échouent, bloquer le push
+if [ $? -ne 0 ]; then
+  echo "❌ Les tests ont échoué. Push annulé."
+  exit 1
+fi
+
+echo "✅ Tous les tests sont passés. Push autorisé."

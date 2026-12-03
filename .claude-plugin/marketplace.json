@@ -1,0 +1,32 @@
+{
+  "name": "forneria",
+  "owner": {
+    "name": "Pierre Robisson",
+    "email": "pierre@forneria.fr",
+    "url": "https://forneria.fr"
+  },
+  "metadata": {
+    "description": "Les skills Claude de Forneria : contenu Instagram/Facebook et blog SEO.",
+    "version": "0.15.3"
+  },
+  "plugins": [
+    {
+      "name": "forneria-growth",
+      "source": "./plugins/forneria-growth",
+      "description": "Posts Instagram/Facebook et articles de blog Forneria, par la porte MCP de la plateforme.",
+      "version": "0.15.3",
+      "category": "marketing",
+      "tags": [
+        "forneria",
+        "instagram",
+        "facebook",
+        "blog",
+        "mcp"
+      ],
+      "author": {
+        "name": "Pierre Robisson",
+        "email": "pierre@forneria.fr"
+      }
+    }
+  ]
+}

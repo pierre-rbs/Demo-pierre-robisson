@@ -1,0 +1,70 @@
+// Bella Napoli (la démo) telle qu'en prod le 02/10/2026 : la config et la carte qu'il faut pour rejouer un appel hors ligne.
+import { DEFAULT_CONFIG } from "@/lib/forneria/defaults";
+import type { MenuItem, PizzeriaConfig } from "@/lib/forneria/types";
+
+export const config: PizzeriaConfig = {
+  ...DEFAULT_CONFIG,
+  id: "bella-prod",
+  slug: "bella-napoli",
+  name: "Bella Napoli",
+  address: "14 rue du Marché, Aix-en-Provence",
+  phone: "04 42 00 00 00",
+  timezone: "Europe/Paris",
+  cuisine: "pizzeria",
+  schedule: {
+    lun: { closed: false, slots: [["18:30", "23:00"]] },
+    mar: { closed: false, slots: [["11:30", "14:00"], ["18:30", "22:30"]] },
+    mer: { closed: false, slots: [["11:30", "14:00"], ["18:30", "22:30"]] },
+    jeu: { closed: false, slots: [["11:30", "14:00"], ["18:30", "22:30"]] },
+    ven: { closed: false, slots: [["11:30", "14:00"], ["18:30", "23:00"]] },
+    sam: { closed: false, slots: [["18:30", "23:00"]] },
+    dim: { closed: false, slots: [["18:30", "22:30"]] },
+  },
+  slots: { lead: 20, capacity: 8, interval: 15 },
+  modes: { place: true, emporter: true, livraison: true },
+  payments: { cb: true, especes: true, tickets: false, applepay: true },
+  reservation: { ...DEFAULT_CONFIG.reservation, lead: 60, seats: 30, enabled: true, duration: 90, interval: 30, maxParty: 8, services: [{ name: "Midi", start: "12:00", end: "14:00" }, { name: "Soir", start: "19:00", end: "22:30" }] },
+  deliveryFee: 2.5,
+  minOrder: 15,
+  deliveryRadius: 3,
+  deliveryZones: "",
+  orderHorizonDays: 3,
+  forceClosed: false,
+  closures: [],
+  standardVoice: "claire",
+  standardInstructions: "",
+  standardOrderValidation: false,
+  standardSmsRecap: true,
+  standardNumber: "+33973900000",
+  standardEnabled: true,
+};
+
+const it = (name: string, type: MenuItem["type"], price: number, ingredients = "", extra: Partial<MenuItem> = {}): MenuItem => ({ id: name, name, type, ingredients, price, dispo: true, allergens: [], allergens_confirmed_at: null, ...extra });
+const sup = (name: string, price: number) => it(name, "supplement", price, "", { applies_to: { types: ["pizza"], item_ids: [] } });
+
+export const menu: MenuItem[] = [
+  it("Margherita", "pizza", 9.5, "Tomate San Marzano, fior di latte, basilic frais, huile d'olive", { sizes: [{ label: "26 cm", price: 9.5 }, { label: "33 cm", price: 11.5 }] }),
+  it("Reine", "pizza", 13, "Tomate, mozzarella, jambon blanc, champignons de Paris"),
+  it("Diavola", "pizza", 13.5, "Tomate, mozzarella, ventricina piquante, un filet de miel", { special_from: "2026-09-15", special_until: "2026-09-20" }),
+  it("Ortolana", "pizza", 13, "Courgettes, aubergines, poivrons grillés, mozzarella, pesto"),
+  it("Tartufo", "pizza", 16.5, "Crème de truffe, mozzarella, champignons, roquette, parmesan"),
+  it("Quattro Formaggi", "pizza", 14.5, "Mozzarella, gorgonzola, parmesan, taleggio"),
+  it("Pizza Thon", "pizza", 16, "Thon, oignons rouges, tomates, mozzarella, câpres, olives"),
+  it("Bruschetta", "entree", 7.5, "Pain grillé au feu de bois, tomates, ail, basilic, huile d'olive"),
+  it("Antipasti della casa", "entree", 15.5, "Charcuterie italienne, mozzarella, légumes grillés, olives"),
+  it("Arancini", "entree", 7, "Boulettes de riz panées, cœur mozzarella & ragù"),
+  it("Tiramisu", "dessert", 6.5, "Mascarpone, café, cacao, biscuit imbibé"),
+  it("Panna cotta", "dessert", 6, "Crème vanillée, coulis de fruits rouges"),
+  it("Cannoli siciliani", "dessert", 6.5, "Ricotta sucrée, pistache, écorces d'orange confite"),
+  it("Coca-cola 33cl", "boisson", 2),
+  it("San Pellegrino 50cl", "boisson", 3.5, "San Pellegrino · 50cl"),
+  it("Limonata", "boisson", 4, "Citron de Sicile, pétillant · 33cl"),
+  it("Vin rouge", "boisson", 19, "Sicile - la bouteille"),
+  sup("Burrata", 2),
+  sup("Oeuf", 0.5),
+  sup("Coppa", 1.5),
+  sup("Champignons", 1.5),
+  sup("Mozzarella / double fromage", 2),
+  sup("Jambon cru", 2),
+  sup("Chorizo", 1.5),
+];

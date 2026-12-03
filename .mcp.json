@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "forneria": {
+      "type": "http",
+      "url": "https://forneria.fr/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FORNERIA_MCP_TOKEN}"
+      }
+    }
+  }
+}

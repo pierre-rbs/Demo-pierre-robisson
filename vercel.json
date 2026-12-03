@@ -1,0 +1,150 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "cdg1"
+  ],
+  "functions": {
+    "src/app/api/export-pdf/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/verify-domains/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/sumup-retry/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/caisse/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/emails/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/instagram-sync/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/stancer-onboarding/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/instagram/callback/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/queues/ai-image/route.ts": {
+      "maxDuration": 300,
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "forneria-ai-image",
+          "retryAfterSeconds": 120,
+          "initialDelaySeconds": 0
+        }
+      ]
+    },
+    "src/app/api/queues/menu-import/route.ts": {
+      "maxDuration": 300,
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "forneria-menu-import",
+          "retryAfterSeconds": 120,
+          "initialDelaySeconds": 0
+        }
+      ]
+    },
+    "src/app/api/queues/menu-photos/route.ts": {
+      "maxDuration": 300,
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "forneria-menu-photos",
+          "retryAfterSeconds": 120,
+          "initialDelaySeconds": 0
+        }
+      ]
+    },
+    "src/app/api/cron/blog-publish/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/mcp/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/meta-publish/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/platform/meta/callback/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/blog/upload/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/dashboard/blog/[id]/page.tsx": {
+      "maxDuration": 300
+    },
+    "src/app/api/cron/subscription-billing/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/instagram-dm-sync/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/standard/initiation/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/standard/tools/[tool]/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/webhooks/elevenlabs/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/platform/standard/sync/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/standard-purge/route.ts": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/verify-domains",
+      "schedule": "*/10 * * * *"
+    },
+    {
+      "path": "/api/cron/sumup-retry",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/emails",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/instagram-sync",
+      "schedule": "0 */6 * * *"
+    },
+    {
+      "path": "/api/cron/stancer-onboarding",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/blog-publish",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/meta-publish",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/subscription-billing",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/instagram-dm-sync",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/caisse",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/cron/standard-purge",
+      "schedule": "0 4 * * *"
+    }
+  ]
+}

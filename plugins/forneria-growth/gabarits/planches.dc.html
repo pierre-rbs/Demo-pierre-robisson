@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("773233c4-d4ea-42ea-af74-d3147f1d6a21") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("cb388531-30cd-4201-956d-f845277a2bc0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("3b6d1dab-2649-465e-a07e-12ee74ade366") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("0ea54e41-da56-4090-9bde-6b359ea2e06e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("773233c4-d4ea-42ea-af74-d3147f1d6a21") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("cb388531-30cd-4201-956d-f845277a2bc0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("3b6d1dab-2649-465e-a07e-12ee74ade366") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("0ea54e41-da56-4090-9bde-6b359ea2e06e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("773233c4-d4ea-42ea-af74-d3147f1d6a21") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("cb388531-30cd-4201-956d-f845277a2bc0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("3b6d1dab-2649-465e-a07e-12ee74ade366") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("0ea54e41-da56-4090-9bde-6b359ea2e06e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("773233c4-d4ea-42ea-af74-d3147f1d6a21") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("cb388531-30cd-4201-956d-f845277a2bc0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("3b6d1dab-2649-465e-a07e-12ee74ade366") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("0ea54e41-da56-4090-9bde-6b359ea2e06e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("773233c4-d4ea-42ea-af74-d3147f1d6a21") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("cb388531-30cd-4201-956d-f845277a2bc0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("3b6d1dab-2649-465e-a07e-12ee74ade366") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("0ea54e41-da56-4090-9bde-6b359ea2e06e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("34fd3d6a-cd0d-4233-99f4-188811cca386") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("36e40a1e-f2ad-4f7c-9d00-96d3d5e84541") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("96b87749-ee96-42a6-b672-5894ba903ba0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("10120f05-2082-4efe-be5d-df714b5bae59") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("67bd2596-d7a7-42bd-b345-2d6ed855265e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("34fd3d6a-cd0d-4233-99f4-188811cca386") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("36e40a1e-f2ad-4f7c-9d00-96d3d5e84541") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("96b87749-ee96-42a6-b672-5894ba903ba0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("10120f05-2082-4efe-be5d-df714b5bae59") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("67bd2596-d7a7-42bd-b345-2d6ed855265e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("34fd3d6a-cd0d-4233-99f4-188811cca386") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("36e40a1e-f2ad-4f7c-9d00-96d3d5e84541") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("96b87749-ee96-42a6-b672-5894ba903ba0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("10120f05-2082-4efe-be5d-df714b5bae59") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("67bd2596-d7a7-42bd-b345-2d6ed855265e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("34fd3d6a-cd0d-4233-99f4-188811cca386") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("36e40a1e-f2ad-4f7c-9d00-96d3d5e84541") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("96b87749-ee96-42a6-b672-5894ba903ba0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("10120f05-2082-4efe-be5d-df714b5bae59") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("67bd2596-d7a7-42bd-b345-2d6ed855265e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("34fd3d6a-cd0d-4233-99f4-188811cca386") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("36e40a1e-f2ad-4f7c-9d00-96d3d5e84541") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("96b87749-ee96-42a6-b672-5894ba903ba0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("10120f05-2082-4efe-be5d-df714b5bae59") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("67bd2596-d7a7-42bd-b345-2d6ed855265e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+/* ============================================================
+   FORNERIA — FONTS
+   Display: Oswald · Texte: Hanken Grotesk
+
+   IMPORTANT — pas d'`@import` distant ici, volontairement.
+   Un `@import url(https://…)` dans cette feuille serait
+   render-blocking ET sérialisé (le navigateur doit parser
+   styles.css avant même de découvrir la requête) : si Google
+   Fonts est lent ou bloqué, l'événement `load` de la page ne
+   se déclenche jamais. Chaque page charge donc la police
+   elle-même, en parallèle et avec `display=swap`.
+
+   À coller dans le <head> de toute page consommant ce système :
+
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+
+   Sans ce <link>, la page retombe proprement sur les piles de
+   secours définies dans typography.css (Arial Narrow pour le
+   display, system-ui pour le texte) — la mise en page tient.
+
+   Si tu veux auto-héberger : dépose les .woff2 dans assets/fonts/
+   et déclare ici de vraies règles @font-face (src: url(...)) ;
+   le compilateur les embarquera pour les consommateurs.
+   ============================================================ */
+
+/* ============================================================
+   FORNERIA — COLORS
+   Trattoria moderne : crème, encre noire, tomate, basilic.
+   Base palette (raw) + semantic aliases.
+   ============================================================ */
+:root {
+  /* ---- Cream / paper (surfaces) ---- */
+  --cream-50:  #FCF8F0;
+  --cream-100: #F8F1E2;
+  --cream-200: #F0E7D3;
+  --cream-300: #E6D9BF;
+
+  /* ---- Ink / warm near-black (text, contrast surfaces) ---- */
+  --ink-900: #141210;
+  --ink-800: #211E1A;
+  --ink-700: #322D27;
+  --ink-600: #4A433B;
+
+  /* ---- Warm stone neutrals ---- */
+  --stone-100: #EFEAE0;
+  --stone-200: #DED7C8;
+  --stone-300: #C4BAA6;
+  --stone-400: #9A8F7B;
+  --stone-500: #756B59;
+  --stone-600: #574F41;
+
+  /* ---- Tomate (primary / appétissant) ---- */
+  --tomato-50:  #FBEAE5;
+  --tomato-100: #F6CFC4;
+  --tomato-400: #DB5238;
+  --tomato-500: #C63D26;  /* primary */
+  --tomato-600: #AB3019;  /* hover */
+  --tomato-700: #8A2613;  /* active */
+
+  /* ---- Basilic (secondary / frais) ---- */
+  --basil-50:  #E8EFE6;
+  --basil-100: #CDDDC8;
+  --basil-500: #2F5D3A;
+  --basil-600: #244A2E;
+  --basil-700: #1B3922;
+
+  /* ---- Croûte / fromage (amber highlight) ---- */
+  --amber-100: #F6E2BB;
+  --amber-400: #E0A23A;
+  --amber-500: #C9871F;
+
+  /* ---- Status ---- */
+  --success: #2F5D3A;
+  --warning: #C9871F;
+  --danger:  #C63D26;
+  --info:    #3A5A6B;
+
+  /* ============================================================
+     SEMANTIC ALIASES
+     ============================================================ */
+  /* Surfaces */
+  --surface-page:    var(--cream-100);
+  --surface-card:    #FFFFFF;
+  --surface-sunken:  var(--cream-200);
+  --surface-raised:  var(--cream-50);
+  --surface-inverse: var(--ink-900);
+  --surface-accent:  var(--tomato-500);
+
+  /* Text */
+  --text-strong:   var(--ink-900);
+  --text-body:     var(--ink-700);
+  --text-muted:    var(--stone-500);
+  --text-subtle:   var(--stone-400);
+  --text-on-accent:var(--cream-50);
+  --text-on-ink:   var(--cream-100);
+  --text-link:     var(--tomato-600);
+
+  /* Borders / lines */
+  --border-hair:   var(--stone-200);
+  --border-strong: var(--stone-300);
+  --border-ink:    var(--ink-900);
+  --border-focus:  var(--tomato-500);
+
+  /* Brand quick refs */
+  --brand-primary:   var(--tomato-500);
+  --brand-secondary: var(--basil-500);
+  --brand-accent:    var(--amber-400);
+}
+
+/* ============================================================
+   FORNERIA — TYPOGRAPHY
+   Display: Oswald (condensé, énergie "menu d'ardoise")
+   Texte:   Hanken Grotesk (humaniste, lisible, chaleureux)
+   ============================================================ */
+:root {
+  /* Families */
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-text:    'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --font-num:     'Hanken Grotesk', system-ui, sans-serif; /* use font-variant-numeric: tabular-nums */
+
+  /* Weights */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium:  500; /* @kind font */
+  --fw-semibold:600; /* @kind font */
+  --fw-bold:    700; /* @kind font */
+  --fw-black:   800; /* @kind font */
+
+  /* Display scale (Oswald) — condensed, uppercase headings */
+  --text-display:  clamp(48px, 6vw, 84px);
+  --text-h1:       clamp(38px, 4.4vw, 60px);
+  --text-h2:       clamp(30px, 3.2vw, 44px);
+  --text-h3:       26px;
+  --text-h4:       21px;
+
+  /* Body scale (Hanken) */
+  --text-lead:     20px;
+  --text-base:     16px;
+  --text-sm:       14px;
+  --text-xs:       12.5px;
+  --text-eyebrow:  13px;
+
+  /* Line heights */
+  --lh-tight:   1.02;  /* @kind other */
+  --lh-snug:    1.15;  /* @kind other */
+  --lh-normal:  1.55;  /* @kind other */
+  --lh-relaxed: 1.7;   /* @kind other */
+
+  /* Letter spacing */
+  --ls-display:  -0.01em; /* @kind other */
+  --ls-eyebrow:  0.18em;  /* @kind other */
+  --ls-caps:     0.06em;  /* @kind other */
+}
+
+/* Optional base element styles consumers can opt into */
+.fr-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-tight);
+  color: var(--text-strong);
+}
+.fr-eyebrow {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-eyebrow);
+  font-size: var(--text-eyebrow);
+  color: var(--tomato-500);
+}
+.fr-body {
+  font-family: var(--font-text);
+  font-weight: var(--fw-regular);
+  font-size: var(--text-base);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+}
+.fr-price {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   FORNERIA — SPACING (4px base)
+   ============================================================ */
+:root {
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Layout */
+  --container-max: 1200px; /* @kind other */
+  --container-narrow: 760px; /* @kind other */
+  --gutter: clamp(20px, 5vw, 64px); /* @kind spacing */
+  --section-y: clamp(56px, 9vw, 128px); /* @kind spacing */
+}
+
+/* ============================================================
+   FORNERIA — RADIUS, SHADOWS, MOTION
+   Épuré : radii modérés, ombres chaudes et douces.
+   ============================================================ */
+:root {
+  /* Radius */
+  --radius-xs:  6px;
+  --radius-sm:  10px;
+  --radius-md:  14px;   /* default card */
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-pill: 999px;
+
+  /* Shadows — warm-tinted, soft (never bluish) */
+  --shadow-xs: 0 1px 2px rgba(33, 26, 18, 0.06);
+  --shadow-sm: 0 2px 6px rgba(33, 26, 18, 0.07);
+  --shadow-md: 0 8px 20px -6px rgba(33, 26, 18, 0.12);
+  --shadow-lg: 0 18px 40px -12px rgba(33, 26, 18, 0.18);
+  --shadow-ring: 0 0 0 3px var(--tomato-100);
+
+  /* Motion */
+  --ease-out:   cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --ease-in-out:cubic-bezier(0.45, 0, 0.2, 1); /* @kind other */
+  --dur-fast:   120ms; /* @kind other */
+  --dur-base:   200ms; /* @kind other */
+  --dur-slow:   360ms; /* @kind other */
+}
+
+</style>
+<script src="assets/html-to-image.js"></script>
+<style>
+  body { margin: 0; background: #E6D9BF; }
+  a { color: #AB3019; }
+  a:hover { color: #8A2613; }
+  @keyframes ig-blink { 0%,45% { opacity: 1; } 55%,100% { opacity: 0.18; } }
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;align-items:flex-start;width:max-content;gap:96px;padding:96px;font-family:'Hanken Grotesk',system-ui,sans-serif;background:#E6D9BF;">
+
+  <header style="display:flex;flex-direction:column;gap:16px;max-width:1080px;">
+    <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:22px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">Forneria · contenu instagram</div>
+    <h1 style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:76px;line-height:1.0;letter-spacing:-0.01em;text-transform:uppercase;color:#141210;">Les six planches de post</h1>
+    <p style="margin:0;font-size:26px;line-height:1.5;color:#4A433B;max-width:820px;text-wrap:pretty;">1080 × 1350 px. Le message tient dans le carré central 1080 × 1080 ; les 135 px du haut et du bas ne portent que du décor et la signature. Un post = une idée.</p>
+    <div data-noexport="1" style="display:flex;align-items:center;gap:20px;margin-top:12px;">
+      <button data-noexport="1" sc-camel-on-click="{{ dlAll }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">Tout télécharger (20)</button>
+      <span style="font-size:22px;color:#574F41;">PNG 1080 × 1350, un fichier par planche.</span>
+      <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:22px;letter-spacing:0.12em;text-transform:uppercase;color:#C63D26;">Export en cours…</span></sc-if>
+    </div>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:32px;">
+    <sc-if value="{{ showSpecs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="width:22px;height:22px;border-radius:10px;background:#C63D26;"></span>
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.01em;text-transform:uppercase;color:#141210;">P1 · La punchline</span>
+        <span style="font-size:22px;color:#574F41;">tomate #C63D26 · carrousel · 3/mois · boostable — la punchline en couverture, puis la commande, le bruit, la réponse.</span>
+        <button data-noexport="1" sc-camel-on-click="{{ dlP1 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">Carrousel (4)</button><button data-noexport="1" sc-camel-on-click="{{ dlP11 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">1</button><button data-noexport="1" sc-camel-on-click="{{ dlP12 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">2</button><button data-noexport="1" sc-camel-on-click="{{ dlP13 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">3</button><button data-noexport="1" sc-camel-on-click="{{ dlP14 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">4</button>
+      </div>
+    </sc-if>
+    <div style="display:flex;gap:48px;align-items:flex-start;">
+      <div data-post="P1-1" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#C63D26;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;overflow:hidden;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.72);text-align:center;">Le coup de feu</div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:82px;line-height:1.06;letter-spacing:0em;text-transform:uppercase;text-align:center;text-wrap:balance;">UNE COMMANDE MAL NOTÉE, C'EST UNE PIZZA REFAITE.</p>
+        </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+        <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+      </div>
+        <sc-if value="{{ showSafeZone }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;top:135px;width:1080px;height:1080px;border:2px dashed rgba(248,241,226,0.45);pointer-events:none;"></div>
+        </sc-if>
+      </div>
+
+      <div data-post="P1-2" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;overflow:hidden;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">1 · La commande</div>
+        <div style="flex:1;display:flex;align-items:center;">
+          <p style="margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:400;font-size:66px;line-height:1.34;letter-spacing:-0.005em;text-wrap:pretty;">Sans oignons.<br>Sur la deuxième, <b>pas sur la première.</b><br>Livraison, <b>pas à emporter.</b></p>
+        </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+        <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+      </div>
+      </div>
+
+      <div data-post="P1-3" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;overflow:hidden;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">2 · Le bruit</div>
+        <div style="flex:1;display:flex;align-items:center;">
+          <p style="margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:400;font-size:64px;line-height:1.34;letter-spacing:-0.005em;text-wrap:pretty;">Dans le bruit d'un samedi soir, ça se note sur un carnet, ça se crie à travers le labo, et parfois ça finit <strong style="font-weight: 700; color: var(--tomato-400);">au four dans le mauvais sens.</strong></p>
+        </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+        <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+      </div>
+      </div>
+
+      <div data-post="P1-4" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#C63D26;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;overflow:hidden;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.72);">3 · La réponse</div>
+        <div style="flex:1;display:flex;align-items:center;">
+          <p style="margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:400;font-size:66px;line-height:1.34;letter-spacing:-0.005em;font-size:70px;text-wrap:pretty;">Une commande écrite <strong style="font-weight:700;">par le client lui-même</strong> ne se trompe pas.</p>
+        </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+        <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+      </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:32px;">
+    <sc-if value="{{ showSpecs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="width:22px;height:22px;border-radius:10px;background:#F8F1E2;border:1px solid #C4BAA6;"></span>
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.01em;text-transform:uppercase;color:#141210;">P2 · La démonstration</span>
+        <span style="font-size:22px;color:#574F41;">crème #F8F1E2 · carrousel · 2/mois · boostable — une capture = une annotation = un bénéfice. Captures recadrées serré, aucune donnée client réelle.</span>
+        <button data-noexport="1" sc-camel-on-click="{{ dlP2 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">Carrousel (4)</button><button data-noexport="1" sc-camel-on-click="{{ dlP21 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">1</button><button data-noexport="1" sc-camel-on-click="{{ dlP22 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">2</button><button data-noexport="1" sc-camel-on-click="{{ dlP23 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">3</button><button data-noexport="1" sc-camel-on-click="{{ dlP24 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">4</button>
+      </div>
+    </sc-if>
+    <div style="display:flex;gap:48px;align-items:flex-start;">
+      <div data-post="P2-1" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#C63D26;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.72);text-align:center;">Le coup de feu</div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:104px;line-height:1.0;letter-spacing:-0.01em;text-transform:uppercase;text-align:center;text-wrap:balance;">Voilà ce que tu vois à 19 h 30</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P2-2" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">L'écran cuisine</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:56px;">
+          <div style="background:#FFFFFF;border:1px solid #DED7C8;border-radius:14px;padding:28px;box-shadow:0 10px 28px rgba(50,45,39,0.14);">
+            <image-slot id="ig-p2-kds" style="width:100%;height:600px;" fit="contain" shape="rounded" radius="8" placeholder="Capture de l'écran cuisine — recadrée serré sur la file de commandes" src="assets/capture-p2-2.webp"></image-slot>
+          </div>
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:60px;line-height:1.05;letter-spacing:-0.01em;text-transform:uppercase;">Reçue, en préparation, prête. D'un geste.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P2-3" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">La charge du four</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:56px;">
+          <div style="background:#FFFFFF;border:1px solid #DED7C8;border-radius:14px;padding:28px;box-shadow:0 10px 28px rgba(50,45,39,0.14);">
+            <image-slot id="ig-p2-four" style="width:100%;height:600px;" fit="contain" shape="rounded" radius="8" placeholder="Capture des créneaux du four — un créneau complet visible" src="assets/capture-p2-3.webp"></image-slot>
+          </div>
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:60px;line-height:1.05;letter-spacing:-0.01em;text-transform:uppercase;">Créneau plein = fermé à la commande.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P2-4" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#141210;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.6);">L'offre</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;">
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:140px;line-height:0.95;letter-spacing:-0.01em;text-transform:uppercase;font-variant-numeric:tabular-nums;">79 € HT<br>par mois</p>
+          <p style="margin:0;font-size:38px;line-height:1.4;color:rgba(248,241,226,0.82);">14 jours d'essai. Sans engagement.<br>Aucune commission sur tes commandes.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:32px;">
+    <sc-if value="{{ showSpecs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="width:22px;height:22px;border-radius:10px;background:#141210;"></span>
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.01em;text-transform:uppercase;color:#141210;">P3 · Le calcul</span>
+        <span style="font-size:22px;color:#574F41;">encre #141210 · statique · 1/mois · boostable — le chiffre est démontré à l'écran, hypothèses visibles, le lecteur refait l'addition.</span>
+        <button data-noexport="1" sc-camel-on-click="{{ dlP3 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">Télécharger</button>
+      </div>
+    </sc-if>
+    <div data-post="P3" style="position:relative;flex-shrink:0;width:1080px;min-width:1080px;height:1350px;background:#141210;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+      <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.6);">Le même client, en ligne</div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px;">
+        <div style="display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(248,241,226,0.14);">
+            <span style="font-size:38px;">2 × Regina</span>
+            <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:44px;font-variant-numeric:tabular-nums;">25,00 €</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(248,241,226,0.14);">
+            <span style="display:flex;align-items:center;gap:20px;font-size:38px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:19px;background:rgba(224,162,58,0.16);color:#E0A23A;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1;">+</span>Burrata</span>
+            <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:44px;font-variant-numeric:tabular-nums;">2,50 €</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(248,241,226,0.14);">
+            <span style="display:flex;align-items:center;gap:20px;font-size:38px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:19px;background:rgba(224,162,58,0.16);color:#E0A23A;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1;">+</span>Limonade</span>
+            <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:44px;font-variant-numeric:tabular-nums;">3,50 €</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;">
+            <span style="display:flex;align-items:center;gap:20px;font-size:38px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:19px;background:rgba(224,162,58,0.16);color:#E0A23A;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1;">+</span>Tiramisu</span>
+            <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:44px;font-variant-numeric:tabular-nums;">4,50 €</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:32px 0 0;border-top:3px solid #E0A23A;color:#E0A23A;">
+            <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:52px;text-transform:uppercase;letter-spacing:0.01em;">Total</span>
+            <span style="display:flex;align-items:baseline;gap:20px;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-variant-numeric:tabular-nums;">
+              <span style="font-size:46px;font-weight:500;color:rgba(248,241,226,0.45);text-decoration:line-through;">25,00 €</span>
+              <span style="font-size:40px;color:rgba(248,241,226,0.45);">→</span>
+              <span style="font-size:72px;">35,50 €</span>
+            </span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:22px;margin-top:-16px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:#F8F1E2;padding:8px;box-sizing:border-box;"><img src="assets/logo-solid.svg" alt="Forneria" style="width:100%;height:100%;display:block;"></span>
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:26px;letter-spacing:0.14em;text-transform:uppercase;color:#E0A23A;">Suggéré par Forneria</span>
+        </div>
+        <p style="margin:0;font-size:36px;line-height:1.4;color:rgba(248,241,226,0.85);text-wrap:pretty;">Trois questions que personne n'a le temps de poser au téléphone.</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+        <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:32px;">
+    <sc-if value="{{ showSpecs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="width:22px;height:22px;border-radius:10px;background:#2F5D3A;"></span>
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.01em;text-transform:uppercase;color:#141210;">P4 · L'objection</span>
+        <span style="font-size:22px;color:#574F41;">basilic #2F5D3A · carrousel · 2/mois · boostable — la réponse donne raison au pizzaiolo puis déplace le sujet. 30 signes maximum.</span>
+        <button data-noexport="1" sc-camel-on-click="{{ dlP4 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">Carrousel (4)</button><button data-noexport="1" sc-camel-on-click="{{ dlP41 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">1</button><button data-noexport="1" sc-camel-on-click="{{ dlP42 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">2</button><button data-noexport="1" sc-camel-on-click="{{ dlP43 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">3</button><button data-noexport="1" sc-camel-on-click="{{ dlP44 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">4</button>
+      </div>
+    </sc-if>
+    <div style="display:flex;gap:48px;align-items:flex-start;">
+      <div data-post="P4-1" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#2F5D3A;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.66);">Ce qu'on me dit</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:64px;">
+          <p style="margin:0;font-size:45px;line-height:1.35;font-style:italic;color:rgba(248,241,226,0.82);text-wrap:pretty;">« Mes clients commandent par téléphone depuis toujours. »</p>
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:118px;line-height:1.08;letter-spacing:-0.01em;text-transform:uppercase;text-wrap:balance;">Tant mieux. Garde le téléphone.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P4-2" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">1 · Les habitudes</div>
+        <div style="flex:1;display:flex;align-items:center;">
+          <p style="margin:0;font-weight:400;font-size:62px;line-height:1.34;letter-spacing:-0.005em;text-wrap:pretty;">C'est ce qu'on me dit le plus souvent, et c'est vrai : <b>tes habitués ont leurs habitudes, et elles marchent.</b><br><br>Alors rien ne change pour eux. Le téléphone continue.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P4-3" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">2 · Ce qui change à côté</div>
+        <div style="flex:1;display:flex;align-items:center;">
+          <p style="margin:0;font-weight:400;font-size:58px;line-height:1.34;letter-spacing:-0.005em;text-wrap:pretty;">Mais tout le mond en'est pas à l'aise avec le téléphone.<br><br>Les commandes qui passent en ligne <strong style="font-weight: 700; color: rgb(171, 48, 25);">passent devant les suppléments, les boissons et les desserts</strong>, et remplissent ton fichier client au passage.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P4-4" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#141210;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.6);">L'offre</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:56px;">
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:104px;line-height:1.0;letter-spacing:-0.01em;text-transform:uppercase;text-wrap:balance;">L'un n'empêche pas l'autre.</p>
+          <p style="margin:0;font-size:44px;line-height:1.4;color:rgba(248,241,226,0.85);text-wrap:pretty;">Forneria vient en plus, pas en remplacement.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:32px;">
+    <sc-if value="{{ showSpecs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="width:22px;height:22px;border-radius:10px;background:#2F5D3A;"></span>
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.01em;text-transform:uppercase;color:#141210;">P4b · L'objection · le délai</span>
+        <span style="font-size:22px;color:#574F41;">basilic #2F5D3A · carrousel · 2/mois · boostable — l'objection du temps : de la photo à la commande en ligne, un après-midi.</span>
+        <button data-noexport="1" sc-camel-on-click="{{ dlP4b }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">Carrousel (5)</button><button data-noexport="1" sc-camel-on-click="{{ dlP4b1 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">1</button><button data-noexport="1" sc-camel-on-click="{{ dlP4b2 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">2</button><button data-noexport="1" sc-camel-on-click="{{ dlP4b3 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">3</button><button data-noexport="1" sc-camel-on-click="{{ dlP4b4 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">4</button><button data-noexport="1" sc-camel-on-click="{{ dlP4b5 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">5</button>
+      </div>
+    </sc-if>
+    <div style="display:flex;gap:48px;align-items:flex-start;">
+      <div data-post="P4b-1" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#2F5D3A;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.66);">Ce qu'on me dit</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:64px;">
+          <p style="margin:0;font-size:45px;line-height:1.35;font-style:italic;color:rgba(248,241,226,0.82);text-wrap:pretty;">« Ça va me prendre des semaines. »</p>
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:150px;line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;text-wrap:balance;">Un après-midi.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P4b-2" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">1 · Ta carte devient site</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;">
+          <div style="width:100%;height:620px;border-radius:14px;overflow:hidden;border:1px solid rgba(20,18,16,0.1);box-shadow:0 18px 40px rgba(87,79,65,0.16);">
+            <image-slot id="ig-p4b-carte" style="width:100%;height:100%;" shape="rounded" radius="14" placeholder="Capture serrée : photo de la carte papier → carte en ligne dans le dashboard" src="assets/capture-p4b-2.webp"></image-slot>
+          </div>
+          <p style="margin:0;font-weight:400;font-size:52px;line-height:1.3;letter-spacing:-0.005em;text-wrap:pretty;">Tu photographies ta carte papier. <b>Elle devient ton site.</b></p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P4b-3" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">2 · Créé automatiquement</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:56px;">
+          <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;">
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Pizzas</li>
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Entrées</li>
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Plats</li>
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Sides</li>
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Desserts</li>
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Boissons</li>
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Tailles de pizza</li>
+            <li style="display:flex;align-items:center;gap:20px;font-weight:500;font-size:46px;line-height:1.2;"><span style="width:12px;height:12px;border-radius:6px;background:#C63D26;flex-shrink:0;"></span>Suppléments</li>
+          </ul>
+          <p style="margin:0;font-weight:400;font-size:48px;line-height:1.3;letter-spacing:-0.005em;text-wrap:pretty;"><b>On gère tous les cas.</b> Ta carte entière, telle qu'elle est, instantanément, sans effort.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P4b-4" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#F8F1E2;color:#141210;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:#756B59;">3 · Les prix restent à toi</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;">
+          <div style="width:100%;height:620px;border-radius:14px;overflow:hidden;border:1px solid rgba(20,18,16,0.1);box-shadow:0 18px 40px rgba(87,79,65,0.16);">
+            <image-slot id="ig-p4b-prix" style="width:100%;height:100%;" shape="rounded" radius="14" placeholder="Capture serrée : cellule de prix en surbrillance, ajustée en direct" src="assets/capture-p4b-4.webp"></image-slot>
+          </div>
+          <p style="margin:0;font-weight:400;font-size:52px;line-height:1.3;letter-spacing:-0.005em;text-wrap:pretty;">Un prix qui bouge ? <strong style="font-weight:700;color:#AB3019;">C'est toi qui le touches</strong>, en direct.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;color:#141210;">Forneria<span style="color:#C63D26;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:#574F41;">forneria.fr</span>
+        </div>
+      </div>
+
+      <div data-post="P4b-5" style="position:relative;flex:0 0 1080px;width:1080px;height:1350px;background:#141210;color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+        <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.6);">Sans engagement</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:56px;">
+          <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:104px;line-height:1.0;letter-spacing:-0.01em;text-transform:uppercase;text-wrap:balance;">14 jours pour voir</p>
+          <p style="margin:0;font-size:44px;line-height:1.4;color:rgba(248,241,226,0.85);text-wrap:pretty;">Tu arrêtes quand tu veux. Écris-moi, on regarde ta carte ensemble.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#E0A23A;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.8);">forneria.fr</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:32px;">
+    <sc-if value="{{ showSpecs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="width:22px;height:22px;border-radius:10px;background:linear-gradient(135deg,#E0A23A,#C63D26 55%,#8A2613);"></span>
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.01em;text-transform:uppercase;color:#141210;">P5 · La vitrine</span>
+        <span style="font-size:22px;color:#574F41;">dégradé trattoria · statique · 1/mois · boostable — le visuel montre, il n'explique pas. Trois mots maximum en plus du nom.</span>
+        <button data-noexport="1" sc-camel-on-click="{{ dlP5 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">PNG</button>
+        <button data-noexport="1" sc-camel-on-click="{{ vidP5 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#141210;background:#E0A23A;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#C98C2C;" style-active="transform:scale(0.99);">Vidéo</button>
+        <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span data-vidstatus="P5" style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:22px;letter-spacing:0.1em;text-transform:uppercase;color:#AB3019;white-space:nowrap;">{{ busy }}</span></sc-if>
+      </div>
+    </sc-if>
+    <div data-post="P5" style="position:relative;flex-shrink:0;width:1080px;min-width:1080px;height:1350px;background:linear-gradient(165deg,#E0A23A 0%,#C63D26 48%,#8A2613 100%);color:#F8F1E2;display:flex;flex-direction:column;padding:120px 96px;box-sizing:border-box;">
+      <div style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:26px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,241,226,0.8);text-align:center;">En ligne en un après-midi</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;">
+        <div style="width:430px;height:908px;background:#141210;border-radius:52px;padding:14px;box-sizing:border-box;box-shadow:0 28px 60px rgba(20,18,16,0.38);">
+          <video src="assets/vitrine-demo.mp4" sc-camel-auto-play="{{ true }}" loop="{{ true }}" muted="{{ true }}" sc-camel-default-muted="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="auto" style="width:100%;height:100%;border-radius:40px;object-fit:cover;display:block;background:#141210;"></video>
+        </div>
+        <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:64px;line-height:1.0;letter-spacing:0.01em;text-transform:uppercase;">FORNERIA.FR/BELLA-NAPOLI</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Forneria<span style="color:#141210;">.</span></span>
+        <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.85);">forneria.fr</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:32px;">
+    <sc-if value="{{ showSpecs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="width:22px;height:22px;border-radius:10px;background:#322D27;"></span>
+        <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.01em;text-transform:uppercase;color:#141210;">P6 · Le visage</span>
+        <span style="font-size:22px;color:#574F41;">photo #322D27 · statique · 1/mois · non boostable — première personne, aucune fonctionnalité citée. Le seul type signé du prénom.</span>
+        <button data-noexport="1" sc-camel-on-click="{{ dlP6 }}" style="flex-shrink:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F1E2;background:#C63D26;border:none;border-radius:10px;padding:12px 20px;cursor:pointer;" style-hover="background:#AB3019;" style-active="transform:scale(0.99);">Télécharger</button>
+      </div>
+    </sc-if>
+    <div data-post="P6" style="position:relative;flex-shrink:0;width:1080px;min-width:1080px;height:1350px;background:#322D27;color:#F8F1E2;overflow:hidden;">
+      <image-slot id="ig-p6-photo" src="assets/pierre.webp" style="position:absolute;inset:0;width:100%;height:100%;" shape="rect" placeholder="Photo plein cadre"></image-slot>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,16,0.94) 0%,rgba(20,18,16,0.78) 30%,rgba(20,18,16,0.1) 62%,rgba(20,18,16,0) 100%);pointer-events:none;"></div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 96px;box-sizing:border-box;gap:56px;pointer-events:none;">
+        <p style="margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:112px;line-height:1.0;letter-spacing:-0.01em;text-transform:uppercase;text-wrap:balance;">Toi la pâte,<br>moi le code.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;height:44px;">
+          <span style="font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:34px;letter-spacing:0.02em;text-transform:uppercase;">Pierre · Forneria<span style="color:#E0A23A;">.</span></span>
+          <span style="font-weight:500;font-size:24px;color:rgba(248,241,226,0.85);">forneria.fr</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;showSpecs&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Planches&quot;},&quot;showSafeZone&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Planches&quot;}}">
+const FILES = {
+  "P1-1": "P1-slide1", "P1-2": "P1-slide2", "P1-3": "P1-slide3", "P1-4": "P1-slide4", "P2-1": "P2-slide1", "P2-2": "P2-slide2", "P2-3": "P2-slide3",
+  "P2-4": "P2-slide4",
+"P3": "P3-calcul",
+"P4-1": "P4-slide1", "P4-2": "P4-slide2", "P4-3": "P4-slide3", "P4-4": "P4-slide4",
+"P4b-1": "P4b-slide1", "P4b-2": "P4b-slide2", "P4b-3": "P4b-slide3", "P4b-4": "P4b-slide4", "P4b-5": "P4b-slide5",
+"P5": "P5-vitrine", "P6": "P6-visage",
+};
+
+class Component extends DCLogic {
+  state = { busy: "" };
+
+  componentDidMount() {
+    document.querySelectorAll("video").forEach((v) => { v.muted = true; v.volume = 0; });
+  }
+
+  async shoot(key) {
+    const lib = window.htmlToImage;
+    const node = document.querySelector('[data-post="' + key + '"]');
+    if (!lib || !node) return;
+    // Un image-slot vide contient un <img src=""> qui fait échouer la capture.
+    const blanks = [];
+    node.querySelectorAll("image-slot").forEach((s) => {
+      if (!s.shadowRoot) return;
+      s.shadowRoot.querySelectorAll("img").forEach((img) => {
+        if (!img.getAttribute("src")) { const p = img.parentNode; blanks.push([p, img, img.nextSibling]); img.remove(); }
+      });
+    });
+    try {
+      let url = await lib.toPng(node, {
+        width: 1080, height: 1350, pixelRatio: 1, cacheBust: true,
+        filter: (n) => n.tagName !== "VIDEO" && !(n.dataset && n.dataset.noexport),
+      });
+      const vids = node.querySelectorAll("video");
+      if (vids.length) {
+        const nr = node.getBoundingClientRect();
+        const k = 1080 / nr.width;
+        const c = document.createElement("canvas");
+        c.width = 1080; c.height = 1350;
+        const ctx = c.getContext("2d");
+        const bg = await createImageBitmap(await (await fetch(url)).blob());
+        ctx.drawImage(bg, 0, 0, 1080, 1350);
+        bg.close();
+        vids.forEach((v) => {
+          const r = v.getBoundingClientRect();
+          const b = { x: (r.left - nr.left) * k, y: (r.top - nr.top) * k, w: r.width * k, h: r.height * k };
+          const rad = (parseFloat(getComputedStyle(v).borderRadius) || 0) * k;
+          ctx.save();
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(b.x, b.y, b.w, b.h, rad); else ctx.rect(b.x, b.y, b.w, b.h);
+          ctx.clip();
+          const sc = Math.max(b.w / v.videoWidth, b.h / v.videoHeight);
+          const dw = v.videoWidth * sc, dh = v.videoHeight * sc;
+          ctx.drawImage(v, b.x + (b.w - dw) / 2, b.y + (b.h - dh) / 2, dw, dh);
+          ctx.restore();
+        });
+        url = c.toDataURL("image/png");
+      }
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = FILES[key] + ".png";
+      a.click();
+    } catch (e) {
+      console.warn("Export échoué pour " + key, e);
+    } finally {
+      blanks.forEach(([p, img, next]) => { try { p.insertBefore(img, next); } catch (_) {} });
+    }
+  }
+
+  // Le P5 ne bouge que dans la coque : on rend le décor une seule fois, puis on
+  // compose décor + image vidéo à chaque rafraîchissement. Encodage en temps réel.
+  async recordP5() {
+    const lib = window.htmlToImage;
+    const node = document.querySelector('[data-post="P5"]');
+    const vid = node && node.querySelector("video");
+    if (!lib || !vid || !window.MediaRecorder || this.state.busy) return;
+    this.setState({ busy: "Vidéo P5 · décor" });
+    const nr = node.getBoundingClientRect();
+    const k = 1080 / nr.width;
+    const vr = vid.getBoundingClientRect();
+    const box = { x: (vr.left - nr.left) * k, y: (vr.top - nr.top) * k, w: vr.width * k, h: vr.height * k };
+
+    let bg;
+    try {
+      const url = await lib.toPng(node, { width: 1080, height: 1350, pixelRatio: 1, cacheBust: false,
+        filter: (n) => n.tagName !== "VIDEO" && !(n.dataset && n.dataset.noexport) });
+      bg = await createImageBitmap(await (await fetch(url)).blob());
+    } catch (e) {
+      console.warn("Décor P5", e); this.setState({ busy: "" }); return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1350;
+    const ctx = canvas.getContext("2d");
+    const stream = canvas.captureStream(0);
+    const track = stream.getVideoTracks()[0];
+    const types = ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+    const mime = types.find((t) => window.MediaRecorder.isTypeSupported(t)) || "video/webm";
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    const done = new Promise((r) => { rec.onstop = r; });
+
+    const r = 40 * k;
+    const draw = () => {
+      ctx.drawImage(bg, 0, 0, 1080, 1350);
+      ctx.save();
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(box.x, box.y, box.w, box.h, r);
+      else ctx.rect(box.x, box.y, box.w, box.h);
+      ctx.clip();
+      const sc = Math.max(box.w / vid.videoWidth, box.h / vid.videoHeight);
+      const dw = vid.videoWidth * sc, dh = vid.videoHeight * sc;
+      ctx.drawImage(vid, box.x + (box.w - dw) / 2, box.y + (box.h - dh) / 2, dw, dh);
+      ctx.restore();
+    };
+
+    vid.loop = false;
+    vid.currentTime = 0;
+    await new Promise((res) => { const f = () => { vid.removeEventListener("seeked", f); res(); }; vid.addEventListener("seeked", f); });
+    const dur = vid.duration || 1;
+    // Progression écrite directement dans le DOM : un setState par image
+    // re-rendrait toute la page et le ralentissement s'accumulerait.
+    this.setState({ busy: "Enregistrement 0 %" });
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const label = document.querySelector('[data-vidstatus="P5"]');
+    rec.start();
+    await vid.play();
+    await new Promise((res) => {
+      let next = 0, lastPc = -1;
+      const loop = (now) => {
+        if (vid.ended || vid.paused) { res(); return; }
+        if (now >= next) {
+          next = now + 33; // 30 img/s suffisent, 60 sature l'encodeur
+          draw();
+          if (track.requestFrame) track.requestFrame();
+          const pc = Math.round((vid.currentTime / dur) * 100);
+          if (label && pc !== lastPc) { lastPc = pc; label.textContent = "Enregistrement " + pc + " % · " + Math.max(0, Math.ceil(dur - vid.currentTime)) + " s"; }
+        }
+        requestAnimationFrame(loop);
+      };
+      vid.addEventListener("ended", () => res(), { once: true });
+      requestAnimationFrame(loop);
+    });
+    rec.stop();
+    await done;
+    vid.loop = true;
+    vid.currentTime = 0;
+    vid.play().catch(() => {});
+    const ext = mime.indexOf("video/mp4") === 0 ? "mp4" : "webm";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: mime }));
+    a.download = FILES["P5"] + "." + ext;
+    a.click();
+    bg.close();
+    this.setState({ busy: "" });
+  }
+
+  download(keys, label) {
+    return async () => {
+      this.setState({ busy: label });
+      try {
+        for (const k of keys) {
+          await this.shoot(k);
+          await new Promise((r) => setTimeout(r, 350));
+        }
+      } finally {
+        this.setState({ busy: "" });
+      }
+    };
+  }
+
+  renderVals() {
+    const one = (k) => this.download([k], k);
+    return {
+      dlP1: this.download(["P1-1","P1-2","P1-3","P1-4"], "P1"),
+      dlP11: one("P1-1"),
+      dlP12: one("P1-2"),
+      dlP13: one("P1-3"),
+      dlP14: one("P1-4"),
+      dlP2: this.download(["P2-1", "P2-2", "P2-3", "P2-4"], "P2"),
+      dlP21: one("P2-1"),
+      dlP22: one("P2-2"),
+      dlP23: one("P2-3"),
+      dlP24: one("P2-4"),
+      dlP3: one("P3"),
+      dlP4: this.download(["P4-1","P4-2","P4-3","P4-4"], "P4"),
+      dlP41: one("P4-1"),
+      dlP42: one("P4-2"),
+      dlP43: one("P4-3"),
+      dlP44: one("P4-4"),
+      dlP4b: this.download(["P4b-1","P4b-2","P4b-3","P4b-4","P4b-5"], "P4b"),
+      dlP4b1: one("P4b-1"),
+      dlP4b2: one("P4b-2"),
+      dlP4b3: one("P4b-3"),
+      dlP4b4: one("P4b-4"),
+      dlP4b5: one("P4b-5"),
+      dlP5: one("P5"),
+      vidP5: () => this.recordP5(),
+      dlP6: one("P6"),
+      dlAll: this.download(Object.keys(FILES), "ALL"),
+    };
+  }
+}
+</script>
+
+
+</body></html>

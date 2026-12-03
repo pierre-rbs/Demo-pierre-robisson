@@ -1,0 +1,3186 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FORNERIA — Design tokens
+   Trattoria moderne : crème, encre noire, tomate, basilic.
+   Polices injectées par next/font : --font-display (Oswald),
+   --font-text (Hanken Grotesk).
+   ============================================================ */
+:root {
+  /* ---- Cream / paper (surfaces) ---- */
+  --cream-50: #fcf8f0;
+  --cream-100: #f8f1e2;
+  --cream-200: #f0e7d3;
+  --cream-300: #e6d9bf;
+
+  /* ---- Ink / warm near-black ---- */
+  --ink-900: #141210;
+  --ink-800: #211e1a;
+  --ink-700: #322d27;
+  --ink-600: #4a433b;
+
+  /* ---- Warm stone neutrals ---- */
+  --stone-100: #efeae0;
+  --stone-200: #ded7c8;
+  --stone-300: #c4baa6;
+  --stone-400: #9a8f7b;
+  --stone-500: #756b59;
+  --stone-600: #574f41;
+
+  /* ---- Tomate (primary) ---- */
+  --tomato-50: #fbeae5;
+  --tomato-100: #f6cfc4;
+  --tomato-400: #db5238;
+  --tomato-500: #c63d26;
+  --tomato-600: #ab3019;
+  --tomato-700: #8a2613;
+
+  /* ---- Basilic (secondary) ---- */
+  --basil-50: #e8efe6;
+  --basil-100: #cddDC8;
+  --basil-500: #2f5d3a;
+  --basil-600: #244a2e;
+  --basil-700: #1b3922;
+
+  /* ---- Croûte / fromage (amber) ---- */
+  --amber-100: #f6e2bb;
+  --amber-400: #e0a23a;
+  --amber-500: #c9871f;
+
+  /* ---- Status ---- */
+  --success: #2f5d3a;
+  --warning: #c9871f;
+  --danger: #c63d26;
+  --info: #3a5a6b;
+
+  /* ---- Admin plateforme (staff) — violet réservé au marquage admin, jamais métier ---- */
+  --admin-50: #f1ecf7;
+  --admin-100: #ded2ee;
+  --admin-300: #a98fd0;
+  --admin-500: #6f4da4;
+  --admin-600: #5b3d8a;
+  --admin-700: #48306e;
+
+  /* ---- Semantic surfaces ---- */
+  --surface-page: var(--cream-100);
+  --surface-card: #ffffff;
+  --surface-sunken: var(--cream-200);
+  --surface-raised: var(--cream-50);
+  --surface-inverse: var(--ink-900);
+  --surface-accent: var(--tomato-500);
+
+  /* ---- Text ---- */
+  --text-strong: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-muted: var(--stone-500);
+  --text-subtle: var(--stone-400);
+  --text-on-accent: var(--cream-50);
+  --text-on-ink: var(--cream-100);
+  --text-link: var(--tomato-600);
+
+  /* ---- Borders ---- */
+  --border-hair: var(--stone-200);
+  --border-strong: var(--stone-300);
+  --border-ink: var(--ink-900);
+  --border-focus: var(--tomato-500);
+
+  /* ---- Brand refs ---- */
+  --brand-primary: var(--tomato-500);
+  --brand-secondary: var(--basil-500);
+  --brand-accent: var(--amber-400);
+
+  /* ---- Typography (families set by next/font) ---- */
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-text: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-num: var(--font-hanken), system-ui, sans-serif;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  --text-display: clamp(48px, 6vw, 84px);
+  --text-h1: clamp(38px, 4.4vw, 60px);
+  --text-h2: clamp(30px, 3.2vw, 44px);
+  --text-h3: 26px;
+  --text-h4: 21px;
+  --text-lead: 20px;
+  --text-base: 16px;
+  --text-sm: 14px;
+  --text-xs: 12.5px;
+  --text-eyebrow: 13px;
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.15;
+  --lh-normal: 1.55;
+  --lh-relaxed: 1.7;
+
+  --ls-display: -0.01em;
+  --ls-eyebrow: 0.18em;
+  --ls-caps: 0.06em;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --container-max: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-y: clamp(56px, 9vw, 128px);
+
+  /* ---- Radius ---- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (warm) ---- */
+  --shadow-xs: 0 1px 2px rgba(33, 26, 18, 0.06);
+  --shadow-sm: 0 2px 6px rgba(33, 26, 18, 0.07);
+  --shadow-md: 0 8px 20px -6px rgba(33, 26, 18, 0.12);
+  --shadow-lg: 0 18px 40px -12px rgba(33, 26, 18, 0.18);
+  --shadow-ring: 0 0 0 3px var(--tomato-100);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+
+  /* ------------------------------------------------------------------------
+     VITRINE — leviers du thème sur-mesure (pizzeria.site_theme.tokens).
+     Chaque valeur ci-dessous est EXACTEMENT celle qui était écrite en dur dans
+     les composants : les sortir ici ne change rien au rendu, mais les rend
+     surchargeables. Un thème les redéfinit sur le wrapper <Page> de la
+     vitrine ; le dashboard, lui, reste sur ce :root.
+     Voir src/lib/forneria/site-theme.ts.
+     ------------------------------------------------------------------------ */
+
+  /* Gabarit des pages */
+  --page-max: 1120px;
+  --page-pad-x: 20px;
+  --page-pad-b: 80px;
+  --page-block-gap: 44px;
+
+  /* Bannière d'accueil et en-têtes de page */
+  --hero-min-h: clamp(360px, 52vw, 460px);
+  --hero-align: flex-end;
+  --hero-pad-b: 44px;
+  --hero-shape: radial-gradient(circle at 70% 25%, var(--hero-from) 0%, var(--hero-mid) 45%, var(--hero-to) 100%);
+  --hero-veil-photo: linear-gradient(to top, rgba(20, 18, 16, 0.88) 0%, rgba(20, 18, 16, 0.62) 55%, rgba(20, 18, 16, 0.42) 100%);
+  --hero-veil-flat: linear-gradient(to top, rgba(20, 18, 16, 0.8) 0%, rgba(20, 18, 16, 0.18) 55%, transparent 100%);
+  --hero-title-size: clamp(42px, 6vw, 76px);
+  --hero-title-weight: 700;
+  --hero-title-case: uppercase;
+  --hero-title-color: var(--cream-50);
+  --hero-text-color: rgba(255, 255, 255, 0.92);
+  --pageheader-shape: radial-gradient(circle at 75% 20%, var(--hero-from) 0%, var(--hero-mid) 48%, var(--hero-to) 100%);
+  --pageheader-veil-photo: linear-gradient(to top, rgba(20, 18, 16, 0.85) 0%, rgba(20, 18, 16, 0.6) 60%, rgba(20, 18, 16, 0.4) 100%);
+  --pageheader-veil-flat: linear-gradient(to top, rgba(20, 18, 16, 0.72) 0%, rgba(20, 18, 16, 0.25) 60%, transparent 100%);
+  --pageheader-pad: clamp(56px, 9vw, 96px) var(--page-pad-x) clamp(40px, 6vw, 64px);
+  --pageheader-title-size: clamp(38px, 5.5vw, 68px);
+
+  /* Intitulés (eyebrows) et titres de section */
+  --eyebrow-color: var(--tomato-500);
+  --eyebrow-size: 13px;
+  --eyebrow-tracking: 0.18em;
+  --hero-eyebrow-color: var(--amber-400);
+  --section-title-size: clamp(30px, 3.4vw, 44px);
+  --section-title-case: uppercase;
+  --group-title-size: 22px;
+
+  /* Grille de la carte (variante « cartes ») et corps de la liste */
+  --menu-item-size: 19px;
+  --menu-col-min: 280px;
+  --menu-gap: 22px;
+  --menu-pad-t: 44px;
+
+  /* Carte produit */
+  --card-bg: var(--surface-card);
+  --card-border: 1px solid var(--border-hair);
+  --card-radius: var(--radius-md);
+  --card-shadow: var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-lg);
+  --card-lift: -3px;
+  --card-image-ratio: 16 / 10;
+  --card-image-fallback: radial-gradient(circle at 38% 32%, var(--amber-400) 0%, var(--tomato-500) 46%, var(--tomato-700) 100%);
+
+  /* Barre de navigation de la vitrine */
+  --topbar-bg: rgba(248, 241, 226, 0.92);
+  --topbar-blur: blur(10px);
+  --topbar-border: 1px solid var(--border-hair);
+  --topbar-pad: 13px var(--page-pad-x);
+  --topbar-name-size: 21px;
+  --topbar-name-case: uppercase;
+
+  /* Pied de page */
+  --footer-bg: var(--ink-900);
+  --footer-color: var(--cream-100);
+  --footer-pad: clamp(40px, 7vw, 64px) var(--page-pad-x);
+  --footer-title-color: var(--amber-400);
+  --footer-text-color: var(--stone-300);
+  --footer-rule: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Expose tokens to Tailwind v4 utilities */
+@theme inline {
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-cream-300: var(--cream-300);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-stone-100: var(--stone-100);
+  --color-stone-200: var(--stone-200);
+  --color-stone-300: var(--stone-300);
+  --color-stone-400: var(--stone-400);
+  --color-stone-500: var(--stone-500);
+  --color-stone-600: var(--stone-600);
+  --color-tomato-50: var(--tomato-50);
+  --color-tomato-100: var(--tomato-100);
+  --color-tomato-400: var(--tomato-400);
+  --color-tomato-500: var(--tomato-500);
+  --color-tomato-600: var(--tomato-600);
+  --color-tomato-700: var(--tomato-700);
+  --color-basil-50: var(--basil-50);
+  --color-basil-100: var(--basil-100);
+  --color-basil-500: var(--basil-500);
+  --color-basil-600: var(--basil-600);
+  --color-basil-700: var(--basil-700);
+  --color-amber-100: var(--amber-100);
+  --color-amber-400: var(--amber-400);
+  --color-amber-500: var(--amber-500);
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-text: var(--font-hanken), system-ui, sans-serif;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+body {
+  background: var(--surface-page);
+  color: var(--text-body);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Forneria base helpers */
+.fr-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-tight);
+  color: var(--text-strong);
+}
+.fr-eyebrow {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-eyebrow);
+  font-size: var(--text-eyebrow);
+  color: var(--tomato-500);
+}
+.fr-price {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Responsive dashboard
+   Breakpoints : 768px = mobile (sidebar, modales, empilement) ;
+                 960px = collapse des layouts 2 colonnes larges.
+   Échelle z-index : dropdowns 40/41 · assistant 50/51 · toast 55 ·
+                     modal 60/61 · drawer nav 70/71.
+   Piège de spécificité : le style inline gagne sur une classe —
+   toute propriété pilotée par une classe ci-dessous doit être
+   retirée du style inline de l'élément qui la reçoit.
+   ============================================================ */
+:root {
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* Rangée horizontale scrollable (chips, tabs) — jamais de dropdown
+   position:absolute à l'intérieur : il serait clippé. */
+.forn-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.forn-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* Calendrier éditorial : une case de jour. Toutes sont cliquables — celles
+   qui portent un post l'ouvrent, les autres proposent d'en caler un — et le
+   relief au survol est la seule chose qui le dit. */
+.forn-cal-day {
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.forn-cal-day:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.forn-cal-day:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Grille N colonnes (déclarées au point d'usage via --cols) qui
+   repasse en 1 colonne sous le breakpoint. */
+.forn-grid-collapse,
+.forn-grid-collapse-lg {
+  display: grid;
+  grid-template-columns: var(--cols, minmax(0, 1fr) minmax(0, 1fr));
+}
+
+.forn-stack-mobile {
+  display: flex;
+}
+
+.forn-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  max-width: 360px;
+  z-index: 55;
+}
+
+/* Bouton en cours d'action (prop loading de Button) : bande de couleur qui
+   balaye le bouton de gauche à droite tant que la mise à jour est en vol. */
+.forn-btn-sweep {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  animation: forn-btn-sweep 1s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes forn-btn-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Relance d'achat (bouton « Ajoute un supplément » du panier) : le bouton se
+   balance brièvement toutes les 5 s — assez pour attirer l'œil, assez espacé
+   pour ne pas clignoter. Le décalage entre lignes est posé au point d'usage
+   (animation-delay inline, qui l'emporte sur le shorthand de cette classe). */
+.forn-nudge {
+  animation: forn-nudge 5s var(--ease-out) infinite;
+}
+@keyframes forn-nudge {
+  0%,
+  62%,
+  100% {
+    transform: none;
+  }
+  67% {
+    transform: rotate(-2.5deg) scale(1.03);
+  }
+  73% {
+    transform: rotate(2.5deg) scale(1.03);
+  }
+  79% {
+    transform: rotate(-1.8deg) scale(1.02);
+  }
+  85% {
+    transform: rotate(1deg) scale(1.01);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forn-nudge {
+    animation: none;
+  }
+}
+
+/* Modale partagée (Modal.tsx) */
+.forn-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.5);
+  z-index: 60;
+}
+.forn-modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Respiration verticale portée par la MARGE du panneau, pas par un padding
+     ici : un sticky top/bottom:0 se cale sur le bord du padding du conteneur
+     de scroll — avec un padding, le contenu défilerait visiblement dans les
+     bandes au-dessus du header et sous le footer. */
+  padding: 0 16px;
+  overflow-y: auto;
+}
+.forn-modal-wrap[data-align="center"] {
+  align-items: center;
+}
+.forn-modal-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream-50);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  margin: 32px 0;
+}
+/* Header/footer sticky : le scroll est sur .forn-modal-wrap, pas sur le
+   panneau — surtout pas d'overflow:hidden sur le panneau (tuerait le sticky). */
+.forn-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.forn-modal-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: auto;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+/* Colonne interne scrollable sur desktop, fondue dans le scroll du
+   panneau sur mobile (un seul scroll). */
+.forn-modal-col {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+/* Modale plafonnée au viewport (data-fit) : le panneau ne dépasse jamais la
+   fenêtre et le scroll passe DANS le corps, header et footer restant en vue.
+   Indispensable dès que le contenu est long ET le wrap centré : un enfant plus
+   haut que son conteneur flex centré déborde AU-DESSUS de la zone de scroll,
+   et ce débordement-là est inatteignable — le haut du contenu (le choix de la
+   taille, dans la popup produit) devenait impossible à afficher. */
+.forn-modal-wrap[data-fit="true"] {
+  overflow: hidden;
+  padding: 24px 16px;
+}
+.forn-modal-wrap[data-fit="true"] .forn-modal-panel {
+  margin: 0;
+  max-height: 100%;
+}
+.forn-modal-wrap[data-fit="true"] .forn-modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Options de la popup produit (suppléments, sides, boissons) : auto-fill piloté
+   par la largeur du MODAL et non par le viewport — une colonne dans une popup
+   étroite ou sur mobile, deux dès qu'elle s'élargit. Empilées, une quinzaine
+   d'options faisaient une colonne interminable sur un écran d'ordinateur. */
+.forn-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 8px;
+}
+
+/* Lignes-cartes (commandes / réservations / carte).
+   Les zones (.frz) sont en display:contents sur desktop — leurs feuilles se
+   replacent dans le flex de la carte via `order` quand le regroupement n'est
+   pas contigu — et deviennent des rangées empilées sur mobile. */
+.forn-order-card,
+.forn-res-card,
+.forn-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.forn-order-card,
+.forn-res-card {
+  flex-wrap: wrap;
+}
+.forn-order-card > .frz,
+.forn-res-card > .frz,
+.forn-menu-row > .frz {
+  display: contents;
+}
+
+@media (min-width: 768.02px) {
+  /* Ordre visuel desktop d'origine (regroupement mobile non contigu) */
+  .oc-head > :nth-child(1) { order: 1; }
+  .oc-meta > :nth-child(1) { order: 2; }
+  .oc-main > * { order: 3; }
+  .oc-meta > :nth-child(2) { order: 4; }
+  .oc-meta > :nth-child(3) { order: 5; }
+  .oc-head > :nth-child(2) { order: 6; }
+  .oc-actions > * { order: 7; }
+
+  .rc-head > :nth-child(1) { order: 1; }
+  .rc-head > :nth-child(2) { order: 2; }
+  .rc-main > * { order: 3; }
+  .rc-actions > :nth-child(1) { order: 4; }
+  .rc-head > :nth-child(3) { order: 5; }
+  .rc-actions > :nth-child(2) { order: 6; }
+}
+
+/* Réglages : rangée jour de l'éditeur d'horaires */
+.forn-hours-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.forn-hours-row > .he-day {
+  width: 116px;
+  flex: none;
+  padding-top: 6px;
+}
+
+/* Réglages : clé secrète masquée sans type="password" — un champ mot de passe
+   fait proposer l'email et le mot de passe Forneria enregistrés. */
+.forn-masked-input {
+  -webkit-text-security: disc;
+}
+
+/* Réglages : « tableau » DNS (type / nom / valeur à copier) */
+.forn-dns-row {
+  display: grid;
+  grid-template-columns: 70px 80px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Clients : carnet d'adresses (en-tête de colonnes + lignes alignées).
+   Sur mobile l'en-tête disparaît et chaque cellule retrouve son mini-libellé. */
+.forn-clients-head,
+.forn-clients-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.8fr) 92px 116px 136px 106px 18px;
+  gap: 14px;
+  align-items: center;
+}
+.forn-cell-sub {
+  display: none;
+}
+
+/* Coquille du dashboard (DashShell) */
+.dash-sidebar {
+  display: flex;
+}
+.dash-header {
+  padding: 20px 32px;
+}
+.dash-main {
+  padding: 28px 32px 64px;
+}
+/* Kanban de prospection : pleine largeur (annule le padding latéral et bas de
+   .dash-main), la hauteur est calée sur le viewport côté composant et chaque
+   colonne scrolle en interne. */
+.forn-kanban-full {
+  margin: 0 -32px -64px;
+  padding: 0 24px 14px;
+}
+/* Poste de salle : pleine largeur ET pleine hauteur (annule le padding de
+   .dash-main). Le plan, la carte et le ticket scrollent chacun en interne —
+   la page elle-même ne défile jamais, sans quoi le ticket sortirait de l'écran
+   au moment d'encaisser. */
+.forn-salle-full {
+  margin: -28px -32px -64px;
+  height: calc(100dvh - 96px);
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768.02px) {
+  .forn-mobile-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .forn-desktop-only {
+    display: none !important;
+  }
+  .dash-sidebar {
+    display: none;
+  }
+  .dash-header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .dash-main {
+    padding: 16px 12px calc(40px + var(--safe-b));
+  }
+  .forn-kanban-full {
+    margin: 0 -12px calc(-40px - var(--safe-b));
+    padding: 0 12px 12px;
+  }
+  .forn-salle-full {
+    margin: -16px -12px calc(-40px - var(--safe-b));
+    height: calc(100dvh - 66px);
+  }
+  /* Lignes-cartes empilées */
+  .forn-order-card,
+  .forn-res-card,
+  .forn-menu-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .forn-order-card > .frz,
+  .forn-res-card > .frz,
+  .forn-menu-row > .frz {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .oc-head {
+    justify-content: space-between;
+  }
+  .oc-meta {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .oc-meta > :last-child {
+    margin-left: auto;
+  }
+  .oc-items {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+  }
+  .oc-actions {
+    margin-top: 2px;
+  }
+  .oc-actions > :first-child {
+    flex: 1;
+  }
+  .rc-head > :last-child {
+    margin-left: auto;
+  }
+  .rc-actions {
+    justify-content: space-between;
+    margin-top: 2px;
+  }
+  .mc-actions {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .mc-actions > :nth-last-child(2) {
+    margin-left: auto;
+  }
+  .forn-hours-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .forn-hours-row > .he-day {
+    width: auto;
+    padding-top: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .forn-dns-row {
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+  }
+  .forn-dns-row > :last-child {
+    grid-column: 1 / -1;
+  }
+  .forn-clients-head {
+    display: none;
+  }
+  .forn-clients-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .forn-cell-sub {
+    display: block;
+  }
+  .forn-grid-collapse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .forn-stack-mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .forn-toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + var(--safe-b));
+    max-width: none;
+  }
+  /* Modales plein écran (sauf data-fs="false" : confirmations compactes).
+     Hauteur FIXE 100dvh + scroll interne sur le corps : header et footer ne
+     dépendent plus de position:sticky, que iOS décale quand le clavier ou un
+     scroll du body s'en mêle. */
+  .forn-modal-wrap[data-fs="true"] {
+    padding: 0;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .forn-modal-wrap[data-fs="true"] .forn-modal-panel {
+    /* maxWidth vient du style inline (prop width) : !important assumé */
+    max-width: none !important;
+    height: 100dvh;
+    border-radius: 0;
+    margin: 0;
+  }
+  .forn-modal-wrap[data-fs="true"] .forn-modal-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .forn-modal-wrap[data-fs="true"] .forn-modal-head {
+    position: static;
+    border-radius: 0;
+  }
+  .forn-modal-wrap[data-fs="true"] .forn-modal-foot {
+    position: static;
+    border-radius: 0;
+    padding-bottom: calc(16px + var(--safe-b));
+  }
+  .forn-modal-col {
+    max-height: none;
+    overflow: visible;
+  }
+  /* iOS Safari zoome au focus d'un champ dont la police est < 16px */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Texte riche des trames d'appel (éditeur TipTap ET rendu en consultation) :
+   les balises internes (p, h2, listes, .ProseMirror) ne sont pas stylables en
+   inline depuis React. --richtext-minh est posé par l'éditeur. */
+.forn-richtext {
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-900);
+}
+.forn-richtext .ProseMirror {
+  outline: none;
+  min-height: var(--richtext-minh, 0px);
+}
+.forn-richtext p {
+  margin: 0 0 8px;
+}
+.forn-richtext h2 {
+  margin: 14px 0 8px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 14.5px;
+  color: var(--ink-900);
+}
+.forn-richtext h2:first-child {
+  margin-top: 0;
+}
+/* list-style explicite : le Preflight Tailwind met list-style:none partout. */
+.forn-richtext ul,
+.forn-richtext ol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+}
+.forn-richtext ul {
+  list-style: disc;
+}
+.forn-richtext ol {
+  list-style: decimal;
+}
+.forn-richtext li {
+  margin: 2px 0;
+}
+.forn-richtext > :last-child,
+.forn-richtext .ProseMirror > :last-child {
+  margin-bottom: 0;
+}
+
+/* Articles du blog plateforme : lecture longue aérée, partagée entre le rendu
+   public (/blog/[slug]) et l'éditeur admin (BlogEditor) — vrai WYSIWYG.
+   Ne pas confondre avec .forn-richtext, calibré pour le back-office dense. */
+.forn-article {
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink-900);
+}
+.forn-article .ProseMirror {
+  outline: none;
+  min-height: var(--richtext-minh, 0px);
+}
+.forn-article p {
+  margin: 0 0 18px;
+}
+.forn-article h2 {
+  margin: 34px 0 14px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--ink-900);
+}
+.forn-article h3 {
+  margin: 26px 0 10px;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--ink-900);
+}
+.forn-article h2:first-child,
+.forn-article h3:first-child {
+  margin-top: 0;
+}
+.forn-article ul,
+.forn-article ol {
+  margin: 0 0 18px;
+  padding-left: 26px;
+}
+.forn-article ul {
+  list-style: disc;
+}
+.forn-article ol {
+  list-style: decimal;
+}
+.forn-article li {
+  margin: 6px 0;
+}
+.forn-article blockquote {
+  margin: 22px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--tomato-500);
+  color: var(--ink-700);
+  font-style: italic;
+}
+.forn-article blockquote p:last-child {
+  margin-bottom: 0;
+}
+.forn-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: 22px 0;
+  display: block;
+}
+.forn-article a {
+  color: var(--tomato-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* Figure et légende — l'image porte sa source, et c'est du texte que Google
+   lit, contrairement à ce qui est dessiné dans l'image. */
+.forn-article figure {
+  margin: 22px 0;
+}
+.forn-article figure img {
+  margin: 0;
+}
+.forn-article figcaption {
+  margin-top: 8px;
+  font-family: var(--font-text);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Graphiques — le corps de l'article porte les données (data-forneria-chart),
+   et la page les redessine en SVG vivant. Le conteneur des segments HTML est
+   transparent au flux : sans `display: contents`, il romprait la fusion des
+   marges entre un paragraphe et le graphique qui le suit. */
+.forn-article-part {
+  display: contents;
+}
+.forn-article .forn-chart {
+  margin: 22px 0;
+}
+.forn-chart-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #ffffff;
+}
+.forn-chart-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+.forn-chart-frame g {
+  /* Le survol vise la marque entière, pas le pixel de la barre. */
+  cursor: default;
+}
+.forn-chart-tip {
+  position: absolute;
+  transform: translate(-50%, -118%);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--ink-900);
+  color: #fff;
+  font-family: var(--font-text);
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(20 18 16 / 22%);
+  z-index: 1;
+}
+.forn-chart-tip-label {
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+.forn-chart-tip-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+.forn-chart-tip-value em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.72;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forn-chart-frame svg * {
+    transition: none !important;
+  }
+}
+
+/* Tableaux — pour des chiffres, souvent plus lisible et mieux référencé qu'un
+   graphique. Le conteneur défile horizontalement plutôt que de faire déborder
+   la page : sur un téléphone, un tableau de cinq colonnes ne rentre pas. */
+.forn-article .tableWrapper,
+.forn-article .forn-table-scroll {
+  overflow-x: auto;
+  margin: 22px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.forn-article table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 420px;
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 22px 0;
+}
+.forn-article .tableWrapper table,
+.forn-article .forn-table-scroll table {
+  margin: 0;
+}
+.forn-article th,
+.forn-article td {
+  border: 1px solid var(--border-hair);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.forn-article th {
+  background: var(--tomato-50);
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.forn-article tbody tr:nth-child(even) td {
+  background: var(--surface-subtle, rgba(0, 0, 0, 0.015));
+}
+/* Poignée de sélection de colonne côté éditeur seulement. */
+.forn-article .ProseMirror .selectedCell::after {
+  background: rgba(198, 61, 38, 0.12);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+.forn-article .ProseMirror th,
+.forn-article .ProseMirror td {
+  position: relative;
+}
+
+.forn-article > :last-child,
+.forn-article .ProseMirror > :last-child {
+  margin-bottom: 0;
+}
+
+/* Spinner utilitaire (icônes lucide en attente d'upload). */
+.forn-spin {
+  animation: forn-spin 0.9s linear infinite;
+}
+@keyframes forn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .forn-grid-collapse-lg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .forn-grid-collapse-lg .forn-unstick {
+    position: static !important;
+  }
+}
+
+/* Sélection multiple du vivier (onglet Base) : cases natives. Le Checkbox
+   maison fait 22 px — trop haut pour un tableau de cinquante lignes — et masque
+   son input, donc au clavier on ne sait jamais où on est. */
+.forn-leads input[type="checkbox"] {
+  accent-color: var(--tomato-500);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.forn-leads input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Salle : retour visuel quand un article est ajouté au ticket / sa quantité
+   augmente — le serveur doit le voir sans avoir à relire la ligne. */
+.forn-line-added {
+  animation: forn-line-added 0.9s ease;
+}
+@keyframes forn-line-added {
+  0% {
+    background-color: color-mix(in srgb, var(--basil-500) 35%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Salle : la feuille remontante du ticket (mobile).
+
+   La page dessous est verrouillée tant qu'elle est ouverte — sans quoi le
+   glissement du pouce partait dans le défilement de la page, et jusqu'au
+   « tirer pour recharger » de Safari, qui rechargeait l'app en plein service.
+   Le geste lui-même est pris par un listener non passif (voir BottomSheet). */
+.forn-sheet-lock,
+.forn-sheet-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.forn-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(28, 22, 19, 0.42);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  /* Glisser sur le voile ne doit pas défiler ce qu'il recouvre. */
+  touch-action: none;
+}
+.forn-sheet-backdrop.is-open {
+  opacity: 1;
+}
+
+.forn-sheet {
+  background: #fff;
+  width: 100%;
+  max-height: 86%;
+  border-radius: 18px 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 -12px 32px rgba(28, 22, 19, 0.18);
+  transform: translateY(100%);
+  transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+  /* Le contenu défile ; le geste de fermeture, lui, est arbitré en JS. */
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.forn-sheet.is-open {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forn-sheet,
+  .forn-sheet-backdrop {
+    transition: none;
+  }
+}
+
+/* Salle : la tuile de la carte s'enfonce sous le doigt. Un écran de caisse sans
+   réponse tactile donne l'impression d'un tap manqué, et on tape deux fois. */
+.forn-tile {
+  transition:
+    transform 0.09s ease,
+    box-shadow 0.09s ease;
+}
+.forn-tile:active {
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+/* Salle : la pastille qui part de la tuile touchée et file vers le ticket —
+   c'est elle qui dit « c'est pris » avant même la réponse du serveur. Les
+   deltas sont posés à la volée, la trajectoire ne se connaît qu'au clic. */
+.forn-fly {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  max-width: 45vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--tomato-500);
+  color: var(--cream-50);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: var(--shadow-md);
+  animation: forn-fly 0.56s cubic-bezier(0.4, 0.05, 0.35, 1) forwards;
+}
+@keyframes forn-fly {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--forn-fly-dx)), calc(-50% + var(--forn-fly-dy))) scale(0.45);
+    opacity: 0;
+  }
+}
+
+/* Bandeau mobile « Voir le ticket » : petit rebond quand un article vient
+   d'être ajouté, visible même ticket fermé. */
+.forn-ticket-bump {
+  animation: forn-ticket-bump 0.5s ease;
+}
+@keyframes forn-ticket-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Rien de tout cela ne doit s'imposer à qui a demandé moins d'animation : le
+   retour visuel reste (le flash de la ligne, le total), le mouvement part. */
+@media (prefers-reduced-motion: reduce) {
+  .forn-fly {
+    display: none;
+  }
+  .forn-tile,
+  .forn-ticket-bump,
+  .forn-line-added {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Fiche article (MenuClient › Editor) : deux colonnes sur desktop
+   (image 392px | infos), une seule sous 960px, et sous 768px la photo
+   passe en pleine largeur avec des sections blanches bord à bord.
+   Les propriétés portées ici ne sont PAS répétées en style inline.
+   ============================================================ */
+.forn-item-editor {
+  display: grid;
+  grid-template-columns: 392px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 26px 26px;
+  align-items: start;
+}
+.forn-item-editor__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.forn-item-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-md);
+}
+.forn-item-eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.forn-item-hint {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.forn-item-label {
+  display: block;
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+/* Photo : carte sur desktop, pleine largeur sur mobile (actions posées dessus). */
+.forn-item-photo {
+  padding: 12px;
+}
+.forn-item-photo__media {
+  position: relative;
+}
+.forn-item-photo__frame {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--cream-200);
+}
+.forn-item-photo__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  aspect-ratio: 16 / 10;
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--stone-300);
+  background: var(--cream-100);
+  cursor: pointer;
+  text-align: center;
+}
+.forn-item-photo__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+}
+.forn-item-photo__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--ink-900);
+  background: transparent;
+  color: var(--ink-900);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.forn-item-photo__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--font-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.forn-item-photo__hint {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding-top: 10px;
+}
+/* Puces de type : à la ligne sur desktop, une rangée qui défile sur mobile. */
+.forn-item-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Lignes « Sur la vitrine » : icône, titre + explication, contrôle à droite. */
+.forn-item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--stone-100);
+}
+.forn-item-row--top {
+  align-items: flex-start;
+}
+.forn-item-row--first {
+  border-top: none;
+}
+.forn-item-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream-200);
+  color: var(--tomato-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.forn-item-rowtitle {
+  font-family: var(--font-text);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+.forn-item-tva {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.forn-item-tva__select {
+  width: 250px;
+  flex: none;
+}
+/* Pied de la modale : note à gauche, actions à droite. */
+.forn-item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.forn-item-foot__actions {
+  display: flex;
+  gap: 12px;
+}
+.forn-item-dispo__short {
+  display: none;
+}
+
+/* Aperçu de la carte client : masqué dès qu'on passe en une colonne. */
+.forn-item-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* Blocs qui gardent leur propre carte (pickers plateforme, bulles du tuto) :
+   un retrait latéral sur mobile pour ne pas coller aux bords de l'écran. */
+.forn-item-inset {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.forn-item-inset:empty {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .forn-item-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .forn-item-preview {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .forn-item-editor {
+    gap: 8px;
+    padding: 0 0 8px;
+    background: var(--cream-100);
+  }
+  .forn-item-editor__col {
+    gap: 8px;
+  }
+  .forn-item-inset {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .forn-item-card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .forn-item-photo {
+    padding: 0;
+    border: none;
+  }
+  .forn-item-photo__frame,
+  .forn-item-photo__empty {
+    border-radius: 0;
+  }
+  .forn-item-photo__empty {
+    border-left: none;
+    border-right: none;
+  }
+  .forn-item-photo__actions {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 0;
+  }
+  .forn-item-photo__btn,
+  .forn-item-photo__link {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: rgba(252, 248, 240, 0.94);
+    color: var(--ink-900);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .forn-item-photo__hint {
+    padding: 10px 16px 0;
+  }
+  .forn-item-types {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+  }
+  .forn-item-types::-webkit-scrollbar {
+    display: none;
+  }
+  .forn-item-tva {
+    flex-wrap: wrap;
+  }
+  .forn-item-tva__select {
+    width: 100%;
+  }
+  .forn-item-foot {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .forn-item-foot__hint {
+    display: none;
+  }
+  .forn-item-foot__err {
+    flex-basis: 100%;
+  }
+  .forn-item-foot__actions {
+    width: 100%;
+    gap: 10px;
+  }
+  .forn-item-foot__actions > :last-child {
+    flex: 1;
+  }
+  .forn-item-dispo__long {
+    display: none;
+  }
+  .forn-item-dispo__short {
+    display: inline;
+  }
+}
+
+/* Forum */
+/* Le forum public (/forum) : ce que le style inline ne sait pas faire —
+   survols, grilles qui se replient, barre « Répondre » collée en bas sur
+   mobile — et la prose des messages (.forn-post). Tout est préfixé .forum- ;
+   le seuil mobile est 760px, comme la maquette validée. */
+.forum-wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  width: 100%;
+}
+.forum-wrap--narrow {
+  max-width: 860px;
+}
+.forum-hdr {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 60px;
+}
+.forum-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: 20px;
+}
+.forum-nav a {
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-800);
+  text-decoration: none;
+  padding: 8px 0;
+}
+.forum-nav a:hover {
+  color: var(--tomato-600);
+}
+.forum-hdr-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.forum-eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--stone-500);
+}
+.forum-eyebrow--accent {
+  color: var(--tomato-600);
+}
+.forum-h1 {
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.04;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+  text-wrap: balance;
+}
+.forum-sec-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-900);
+}
+.forum-link {
+  color: var(--tomato-600);
+  font-weight: 600;
+  text-decoration: none;
+}
+.forum-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.forum-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, box-shadow 0.15s, color 0.15s;
+}
+.forum-btn--primary {
+  background: var(--tomato-500);
+  color: var(--cream-50);
+  border-color: var(--tomato-500);
+}
+.forum-btn--primary:hover {
+  background: var(--tomato-600);
+  border-color: var(--tomato-600);
+}
+.forum-btn--ghost {
+  background: transparent;
+  color: var(--ink-800);
+  border-color: var(--stone-300);
+}
+.forum-btn--ghost:hover {
+  background: var(--cream-100);
+}
+.forum-btn--lg {
+  padding: 13px 22px;
+  font-size: 15px;
+}
+.forum-btn--block {
+  width: 100%;
+}
+.forum-btn--pill {
+  border-radius: var(--radius-pill);
+}
+.forum-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.forum-btn:focus-visible,
+.forum-qbtn:focus-visible,
+.forum-tb-b:focus-visible,
+.forum-card-link:focus-visible,
+.forum-row:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-ring);
+}
+.forum-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-200);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-800);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.forum-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.forum-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+.forum-card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.forum-band {
+  background: var(--cream-100);
+  border-bottom: 1px solid var(--border-hair);
+  padding-block: 48px 40px;
+}
+.forum-lead {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-700);
+  max-width: 640px;
+}
+.forum-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  height: 54px;
+  padding: 5px 5px 5px 18px;
+  max-width: 720px;
+  transition: box-shadow 0.15s;
+}
+.forum-search:focus-within {
+  box-shadow: var(--shadow-sm), var(--shadow-ring);
+  border-color: var(--tomato-100);
+}
+.forum-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-text);
+  font-size: 16px;
+  color: var(--ink-900);
+  outline: none;
+  padding: 0 6px;
+}
+.forum-search input::placeholder {
+  color: var(--stone-400);
+}
+.forum-search .forum-btn {
+  height: 42px;
+  padding-inline: 20px;
+}
+.forum-search .forum-search-ico {
+  display: none;
+}
+.forum-counters {
+  display: flex;
+  gap: 40px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.forum-counters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.forum-counters b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+}
+.forum-counters span {
+  font-size: 13px;
+  color: var(--stone-500);
+}
+.forum-group-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.forum-group-head .forum-eyebrow {
+  color: var(--ink-800);
+}
+.forum-group-head::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border-hair);
+}
+.forum-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.forum-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.forum-cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  padding-block: 8px 56px;
+  align-items: start;
+}
+.forum-cat-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.15;
+  color: var(--ink-900);
+}
+.forum-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+  border-top: 1px solid var(--stone-100);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.forum-row:first-child {
+  border-top: 0;
+}
+.forum-row:hover {
+  background: var(--cream-50);
+}
+.forum-row-title {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink-900);
+}
+.forum-row:hover .forum-row-title {
+  color: var(--tomato-600);
+}
+.forum-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--stone-500);
+}
+.forum-row-meta b {
+  color: var(--ink-700);
+  font-weight: 600;
+}
+.forum-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.forum-flag--ok {
+  color: var(--basil-600);
+}
+.forum-flag--pin {
+  color: var(--amber-500);
+}
+.forum-replies {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-100);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-700);
+  font-variant-numeric: tabular-nums;
+}
+.forum-replies svg {
+  color: var(--stone-500);
+}
+.forum-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0;
+  border-top: 1px solid var(--stone-100);
+  color: inherit;
+  text-decoration: none;
+}
+.forum-mini:first-child {
+  border-top: 0;
+}
+.forum-mini b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-900);
+  line-height: 1.35;
+}
+.forum-mini span {
+  font-size: 13px;
+  color: var(--stone-500);
+}
+.forum-mini:hover b {
+  color: var(--tomato-600);
+}
+.forum-members {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  padding-block: 12px 2px;
+}
+.forum-member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-800);
+  min-width: 0;
+  text-decoration: none;
+}
+.forum-member span:last-child {
+  overflow-wrap: anywhere;
+}
+.forum-member:hover span:last-child {
+  color: var(--tomato-600);
+}
+.forum-charte {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.forum-charte li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-700);
+}
+.forum-charte li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tomato-500);
+}
+.forum-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--stone-500);
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.forum-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+.forum-crumbs a:hover {
+  color: var(--tomato-600);
+}
+.forum-crumbs svg {
+  color: var(--stone-400);
+  flex: none;
+}
+.forum-crumbs .forum-crumbs-cur {
+  color: var(--ink-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(100%, 360px);
+}
+.forum-topic-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--ink-900);
+  text-wrap: balance;
+}
+.forum-post {
+  padding: 20px 22px;
+  margin-bottom: 12px;
+}
+.forum-post--accepted {
+  background: var(--basil-50);
+  border-color: var(--basil-100);
+  border-left: 3px solid var(--basil-500);
+}
+.forum-post:target {
+  box-shadow: var(--shadow-ring);
+}
+.forum-post-actions {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--stone-100);
+  flex-wrap: wrap;
+}
+.forum-post--accepted .forum-post-actions {
+  border-color: var(--basil-100);
+}
+.forum-qbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--stone-500);
+  padding: 7px 9px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.forum-qbtn:hover {
+  color: var(--ink-900);
+  background: var(--cream-100);
+}
+.forum-qbtn.is-liked {
+  color: var(--tomato-600);
+}
+.forum-qbtn.is-liked svg {
+  fill: var(--tomato-100);
+}
+.forum-qbtn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.forum-quote {
+  background: var(--cream-100);
+  border-left: 3px solid var(--stone-300);
+  padding: 8px 12px;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  color: var(--stone-600);
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 70ch;
+}
+.forum-composer {
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.forum-composer:focus-within {
+  box-shadow: var(--shadow-sm), var(--shadow-ring);
+}
+.forum-tb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--stone-100);
+  background: var(--cream-50);
+  flex-wrap: wrap;
+}
+.forum-tb-b {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink-700);
+  cursor: pointer;
+  padding: 0;
+}
+.forum-tb-b:hover,
+.forum-tb-b.is-active {
+  background: var(--surface-card);
+  border-color: var(--stone-200);
+}
+.forum-tb-b.is-active {
+  color: var(--tomato-600);
+}
+.forum-tb-b:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.forum-tb-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--stone-200);
+  margin-inline: 6px;
+}
+.forum-composer-body {
+  position: relative;
+  background: var(--surface-card);
+}
+.forum-composer-body .ProseMirror {
+  min-height: var(--forum-composer-minh, 132px);
+  padding: 16px 18px;
+  outline: none;
+  cursor: text;
+}
+.forum-composer-placeholder {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  color: var(--stone-400);
+  pointer-events: none;
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.forum-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--stone-100);
+  flex-wrap: wrap;
+  background: var(--surface-card);
+}
+.forum-sticky {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--surface-card);
+  box-shadow: 0 -6px 20px -8px rgba(33, 26, 18, 0.18);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border-hair);
+}
+.forum-nudge {
+  background: var(--cream-100);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-md);
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.forum-art {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  align-items: flex-start;
+}
+.forum-art b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-900);
+}
+.forum-art:hover b {
+  color: var(--tomato-600);
+}
+.forum-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 200px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+}
+.forum-menu a,
+.forum-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-800);
+  text-decoration: none;
+  cursor: pointer;
+}
+.forum-menu a:hover,
+.forum-menu button:hover {
+  background: var(--cream-100);
+  color: var(--tomato-600);
+}
+.forum-pagination a[aria-current="page"] {
+  background: var(--ink-900);
+  color: var(--cream-50);
+  border-color: var(--ink-900);
+}
+
+/* La prose des messages : héritée de .forn-article, un cran plus petite, la
+   citation en crème (c'est la voix d'un autre membre, pas un titre). */
+.forn-post {
+  font-family: var(--font-text);
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink-700);
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+.forn-post p {
+  margin: 0 0 14px;
+}
+.forn-post > :last-child {
+  margin-bottom: 0;
+}
+.forn-post ul,
+.forn-post ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.forn-post ul {
+  list-style: disc;
+}
+.forn-post ol {
+  list-style: decimal;
+}
+.forn-post li {
+  margin: 4px 0;
+}
+.forn-post blockquote {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--stone-300);
+  background: var(--cream-100);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  color: var(--stone-600);
+  font-size: 15px;
+}
+.forn-post blockquote p:last-child {
+  margin-bottom: 0;
+}
+.forn-post img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: 14px 0;
+  display: block;
+}
+.forn-post a {
+  color: var(--tomato-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.forn-post pre,
+.forn-post code {
+  background: var(--cream-200);
+  border-radius: var(--radius-xs);
+  font-size: 0.92em;
+}
+.forn-post code {
+  padding: 1px 5px;
+}
+.forn-post pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 0 0 14px;
+}
+.forn-post pre code {
+  padding: 0;
+  background: none;
+}
+.forn-post hr {
+  border: 0;
+  border-top: 1px solid var(--stone-200);
+  margin: 18px 0;
+}
+.forn-post s {
+  text-decoration: line-through;
+}
+
+@media (max-width: 759.98px) {
+  .forum-wrap {
+    padding-inline: 16px;
+  }
+  .forum-hdr {
+    min-height: 56px;
+    padding-block: 6px;
+  }
+  .forum-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    gap: 18px;
+    border-top: 1px solid var(--stone-100);
+  }
+  .forum-nav a {
+    padding: 7px 0;
+    font-size: 13.5px;
+  }
+  .forum-hide-mobile {
+    display: none !important;
+  }
+  .forum-hdr-right .forum-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .forum-band {
+    padding-block: 32px 28px;
+  }
+  .forum-search {
+    height: 50px;
+    padding-left: 14px;
+  }
+  .forum-search .forum-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .forum-search .forum-btn span {
+    display: none;
+  }
+  .forum-search .forum-search-ico {
+    display: block;
+  }
+  .forum-counters {
+    gap: 24px;
+  }
+  .forum-counters b {
+    font-size: 26px;
+  }
+  .forum-grid3,
+  .forum-grid2 {
+    grid-template-columns: 1fr;
+  }
+  .forum-cols {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 40px;
+  }
+  .forum-row {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .forum-topic-title {
+    font-size: 26px;
+  }
+  .forum-post {
+    padding: 16px;
+  }
+  .forn-post {
+    font-size: 16px;
+  }
+  .forum-sticky {
+    display: block;
+  }
+  .forum-composer-body .ProseMirror {
+    min-height: 110px;
+  }
+  .forum-nudge {
+    padding: 20px;
+  }
+}
+
+/* Emploi */
+.jobs-wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.jobs-band {
+  background: var(--cream-100);
+  border-bottom: 1px solid var(--border-hair);
+  padding: 48px 0 40px;
+}
+.jobs-eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+.jobs-eyebrow--accent {
+  color: var(--tomato-600);
+}
+.jobs-h1 {
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.jobs-h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-900);
+}
+.jobs-group-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.jobs-group-head .jobs-eyebrow {
+  color: var(--ink-800);
+}
+.jobs-group-head::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border-hair);
+}
+.jobs-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  font-family: var(--font-text);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.jobs-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+.jobs-crumbs a:hover {
+  color: var(--tomato-600);
+}
+.jobs-crumbs [aria-current] {
+  color: var(--ink-700);
+}
+.jobs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.jobs-btn--primary {
+  background: var(--tomato-500);
+  border-color: var(--tomato-500);
+  color: var(--cream-50);
+  box-shadow: var(--shadow-sm);
+}
+.jobs-btn--primary:hover {
+  background: var(--tomato-600);
+  border-color: var(--tomato-600);
+}
+.jobs-btn--ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--ink-900);
+}
+.jobs-btn--ghost:hover {
+  background: var(--cream-100);
+}
+.jobs-deps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jobs-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.jobs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+a.jobs-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+a.jobs-card:hover .jobs-card__title {
+  color: var(--tomato-600);
+}
+a.jobs-card:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-ring);
+}
+.jobs-card[hidden] {
+  display: none;
+}
+.jobs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  padding: 24px;
+}
+.jobs-head--closed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jobs-head__title {
+  font-size: 30px;
+}
+.jobs-head--closed .jobs-head__title {
+  font-size: 24px;
+  margin: 8px 0 12px;
+}
+.jobs-salary {
+  min-width: 220px;
+}
+.jobs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+  align-items: start;
+  margin-top: 24px;
+}
+.jobs-apply {
+  position: sticky;
+  top: 84px;
+}
+.jobs-desc {
+  padding: 24px 26px;
+}
+.jobs-post {
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-700);
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+.jobs-post p {
+  margin: 0 0 12px;
+}
+.jobs-post ul,
+.jobs-post ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+.jobs-post li {
+  margin: 6px 0;
+}
+.jobs-post > :last-child {
+  margin-bottom: 0;
+}
+.jobs-sticky {
+  display: none;
+}
+.jobs-sticky-spacer {
+  display: none;
+}
+.jobs-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  align-items: start;
+}
+.jobs-form-preview {
+  position: sticky;
+  top: 84px;
+}
+.jobs-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 899px) {
+  .jobs-form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jobs-form-preview {
+    position: static;
+  }
+}
+@media (max-width: 719px) {
+  .jobs-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .jobs-band {
+    padding: 32px 0 28px;
+  }
+  .jobs-deps {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+  }
+  .jobs-deps::-webkit-scrollbar {
+    display: none;
+  }
+  .jobs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jobs-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px;
+  }
+  .jobs-head__title {
+    font-size: 26px;
+  }
+  .jobs-salary {
+    min-width: 0;
+  }
+  .jobs-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .jobs-apply {
+    position: static;
+  }
+  .jobs-desc {
+    padding: 20px;
+  }
+  .jobs-sticky {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: var(--surface-card);
+    border-top: 1px solid var(--border-hair);
+    box-shadow: 0 -6px 20px -8px rgba(33, 26, 18, 0.18);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .jobs-sticky-spacer {
+    display: block;
+    height: 76px;
+  }
+  .jobs-2col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   Assistant du tableau de bord (components/forneria/dashboard/assistant)
+   Téléphone : plein écran. Tablette (768–1279px) : tiroir à droite
+   au-dessus de la page. Grand écran (≥1280px) : ancré à droite du
+   contenu, la page reste visible et change sous les yeux quand une
+   carte est validée. z-index 50/51 : sous les toasts et les modales.
+   ============================================================ */
+.assistant-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.35);
+  z-index: 50;
+}
+.assistant-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--cream-50);
+  font-family: var(--font-text);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@media (min-width: 768px) {
+  .assistant-panel {
+    left: auto;
+    width: min(420px, 100vw);
+    border-left: 1px solid var(--border-hair);
+    box-shadow: var(--shadow-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .assistant-backdrop {
+    display: none;
+  }
+  .assistant-panel {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex: 0 0 400px;
+    width: 400px;
+    height: 100vh;
+    box-shadow: none;
+    z-index: auto;
+  }
+}
+.assistant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-hair);
+  background: var(--cream-50);
+}
+.assistant-head__title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 20px;
+  color: var(--ink-900);
+  line-height: 1.1;
+}
+.assistant-head__sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.assistant-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.assistant-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.assistant-bubble {
+  align-self: flex-start;
+  max-width: 92%;
+  background: var(--cream-200);
+  color: var(--ink-900);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-xs);
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.assistant-bubble.is-user {
+  align-self: flex-end;
+  background: var(--ink-900);
+  color: var(--cream-50);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-xs) var(--radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.assistant-bubble.is-notice {
+  background: var(--basil-50);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.assistant-text p,
+.assistant-text ul,
+.assistant-text ol {
+  margin: 0;
+}
+.assistant-text > * + * {
+  margin-top: 8px;
+}
+.assistant-text ul,
+.assistant-text ol {
+  padding-left: 20px;
+}
+.assistant-text li + li {
+  margin-top: 3px;
+}
+.assistant-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-900);
+}
+.assistant-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.assistant-chip {
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: 15px;
+  color: var(--ink-900);
+  background: var(--surface-card, #fff);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.assistant-chip:hover {
+  border-color: var(--tomato-500);
+}
+.assistant-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+.assistant-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--cream-200);
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+}
+.assistant-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--stone-400);
+  animation: assistant-dot 1.1s infinite ease-in-out;
+}
+.assistant-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.assistant-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes assistant-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+.assistant-card {
+  align-self: stretch;
+  background: var(--surface-card, #fff);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.assistant-card.is-danger {
+  border-color: var(--tomato-400);
+}
+.assistant-card.is-faded {
+  opacity: 0.6;
+  box-shadow: none;
+}
+.assistant-card__title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 16px;
+  color: var(--ink-900);
+}
+.assistant-card__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.assistant-card__label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.assistant-card__values {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.assistant-card__before {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  overflow-wrap: anywhere;
+}
+.assistant-card__after {
+  color: var(--ink-900);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.assistant-card__swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+.assistant-card__images {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.assistant-card__images img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hair);
+}
+.assistant-card__note {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-body);
+}
+.assistant-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.assistant-card__actions > button {
+  flex: 1 1 140px;
+  min-height: 46px;
+}
+.assistant-card__result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.assistant-card__result.is-ok {
+  color: var(--basil-600);
+  font-weight: 600;
+}
+.assistant-card__result.is-ko {
+  color: var(--tomato-600);
+}
+.assistant-card__link {
+  margin-left: auto;
+  color: var(--text-link, var(--tomato-600));
+  font-weight: 600;
+}
+.assistant-nav {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink-900);
+  color: var(--ink-900);
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  background: transparent;
+}
+.assistant-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--tomato-600);
+}
+.assistant-error button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-900);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.assistant-feedback {
+  display: flex;
+  gap: 4px;
+}
+.assistant-feedback button {
+  border: none;
+  background: none;
+  color: var(--stone-400);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-xs);
+}
+.assistant-feedback button[aria-pressed="true"] {
+  color: var(--ink-900);
+  background: var(--cream-200);
+}
+.assistant-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-hair);
+  background: var(--cream-50);
+}
+.assistant-composer textarea {
+  flex: 1;
+  resize: none;
+  font-family: var(--font-text);
+  font-size: 16px; /* 16px : pas de zoom automatique sur iPhone */
+  line-height: 1.4;
+  color: var(--ink-900);
+  background: var(--surface-card, #fff);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  outline: none;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.assistant-composer textarea:focus {
+  border-color: var(--tomato-500);
+  box-shadow: var(--shadow-ring);
+}
+.assistant-foot {
+  padding: 0 16px calc(10px + var(--safe-b));
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--cream-50);
+}
+.assistant-foot a {
+  color: var(--ink-900);
+  font-weight: 600;
+}
+.assistant-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--tomato-500);
+  background: var(--tomato-500);
+  color: var(--cream-50);
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.assistant-launch.is-open {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+}
+.assistant-hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--ink-900);
+  color: var(--cream-100);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow: var(--shadow-md);
+}
+.assistant-hint::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 28px;
+  width: 12px;
+  height: 12px;
+  background: var(--ink-900);
+  transform: rotate(45deg);
+}
+.assistant-hint button {
+  align-self: flex-end;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink-900);
+  background: var(--cream-100);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 4px 14px;
+  cursor: pointer;
+}
+.assistant-attachments {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 0;
+  border-top: 1px solid var(--border-hair);
+  background: var(--cream-50);
+}
+.assistant-attachments + .assistant-composer {
+  border-top: none;
+}
+.assistant-attachment {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.assistant-attachment img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hair);
+}
+.assistant-attachment.is-error img {
+  opacity: 0.4;
+  border-color: var(--tomato-500);
+}
+.assistant-attachment__busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-sm);
+  color: var(--ink-900);
+}
+.assistant-attachment > button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ink-900);
+  color: var(--cream-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.assistant-photos {
+  align-self: flex-end;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.assistant-photos img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hair);
+}
+.assistant-spin {
+  animation: assistant-spin 0.9s linear infinite;
+}
+@keyframes assistant-spin {
+  to { transform: rotate(360deg); }
+}

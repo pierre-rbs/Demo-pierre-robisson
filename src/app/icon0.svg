@@ -1,0 +1,18 @@
+<svg width="96" height="96" viewBox="0 0 96 96" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .letter { fill: #141210; }
+        @media (prefers-color-scheme: dark) {
+            .letter { fill: #f8f1e2; }
+        }
+    </style>
+    <g transform="matrix(1.778428,0,0,1.778428,12.357913,-0.457037)">
+        <g transform="matrix(1,0,0,1,-0,0.305176)">
+            <g transform="matrix(66.666667,0,0,66.666667,0,54)">
+                <path class="letter" d="M0.061,-0L0.061,-0.81L0.403,-0.81L0.403,-0.698L0.226,-0.698L0.226,-0.479L0.376,-0.479L0.376,-0.364L0.226,-0.364L0.226,-0L0.061,-0Z" style="fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(66.666667,0,0,66.666667,23.123047,54)">
+                <rect x="0.047" y="-0.147" width="0.144" height="0.147" style="fill:rgb(198,61,39);"/>
+            </g>
+        </g>
+    </g>
+</svg>

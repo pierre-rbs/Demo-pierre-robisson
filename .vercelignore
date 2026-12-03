@@ -1,0 +1,24 @@
+# Exclure le dossier workers du build Vercel
+# Les workers sont déployés séparément sur Railway
+workers/
+
+# Exclure les dossiers de données et migrations
+test-database/
+sql-migrations/
+sql-prod-dumps/
+data/
+
+# Exclure les fichiers de test
+*.test.ts
+*.test.tsx
+tests/
+coverage/
+
+# Exclure les fichiers de développement
+*.local.sh
+*.md
+!README.md
+
+# Le plugin Claude et son marketplace : outillage local, jamais servi
+plugins/
+.claude-plugin/

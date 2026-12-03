@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "forneria",
+      "url": "http://localhost:3100",
+      "port": 3100
+    },
+    {
+      "name": "forneria-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3100
+    },
+    {
+      "name": "pizza-3d-lab",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/pizza-3d-lab-server.mjs"],
+      "port": 4317
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Forneria — La plateforme des pizzerias",
+  "short_name": "Forneria",
+  "description": "Forneria permet à chaque pizzeria de créer son site : sa carte, la commande et le paiement en ligne, la réservation de table et des pages sur-mesure.",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "fr-FR",
+  "theme_color": "#c63d26",
+  "background_color": "#f8f1e2",
+  "icons": [
+    {
+      "src": "/Forneria_logo_court.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

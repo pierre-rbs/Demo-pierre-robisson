@@ -1,0 +1,3 @@
+# Linter les fichiers modifiés
+echo "🔍 Vérification du code avec ESLint..."
+npx lint-staged
